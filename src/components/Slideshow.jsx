@@ -27,6 +27,7 @@ function Slideshow({ clase, onSalir }) {
   useEffect(() => {
     const manejar = (e) => {
       if (pizarronAbierto) return
+      if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, button, [contenteditable="true"]')) return
       if (e.key === 'ArrowRight') siguiente()
       if (e.key === 'ArrowLeft') anterior()
     }

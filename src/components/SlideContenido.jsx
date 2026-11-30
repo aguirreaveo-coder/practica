@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ModalTablaPeriodica from './ModalTablaPeriodica'
+import SimuladorFinanciero from './SimuladorFinanciero'
 
 function SlideContenido({ slide }) {
   const [modalAbierto, setModalAbierto] = useState(false)
@@ -76,6 +77,8 @@ function SlideContenido({ slide }) {
           </div>
         )}
       </div>
+
+      {slide.simulador && <SimuladorFinanciero key={slide.titulo} configuracion={slide.simulador} />}
 
       {tieneTemporizador && (
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-blue-300/70 bg-blue-500/10 px-4 py-3 dark:border-blue-400/30">
