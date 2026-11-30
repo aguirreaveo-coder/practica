@@ -153,5 +153,86 @@
       "ciencias-experimentales": null,
       "tabla-periodica": null
     }
+  },
+  {
+    "id": "mariela-galicia",
+    "nombre": "Mariela Galicia",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "ana-vitela",
+    "nombre": "Ana Vitela",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "adela-martinez",
+    "nombre": "Adela Martinez",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "brianda-araiza",
+    "nombre": "Brianda Araiza",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "veronica-varela",
+    "nombre": "Verónica Varela",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "sandra",
+    "nombre": "Sandra",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "alexi-lozano",
+    "nombre": "Alexi Lozano",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "evelyn-barumen",
+    "nombre": "Evelyn Barumen",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
+  },
+  {
+    "id": "rebeca-velazquez",
+    "nombre": "Rebeca Velazquez",
+    "nivel": "usuario",
+    "activo": true,
+    "cursos": ["matematicas", "ciencias-experimentales", "tabla-periodica"],
+    "progreso": {"matematicas": 0, "ciencias-experimentales": 0, "tabla-periodica": 0},
+    "calificacionesFinales": {"matematicas": null, "ciencias-experimentales": null, "tabla-periodica": null}
   }
 ]
