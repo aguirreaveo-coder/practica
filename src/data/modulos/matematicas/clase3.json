@@ -115,19 +115,19 @@
       "tipo": "ejemplo",
       "titulo": "Pitágoras · Encuentra un cateto",
       "enunciado": "La hipotenusa de un triángulo rectángulo mide 17 cm y un cateto mide 8 cm. Encuentra el otro cateto:",
-      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>a² + b² = c²</span></div>"
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>a = √(c² − b²)</span></div>"
     },
     {
       "tipo": "ejemplo",
       "titulo": "Pitágoras · Encuentra la hipotenusa",
       "enunciado": "Los catetos de un triángulo rectángulo miden 6 cm y 8 cm. Encuentra la hipotenusa:",
-      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>a² + b² = c²</span></div>"
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>c = √(a² + b²)</span></div>"
     },
     {
       "tipo": "ejemplo",
-      "titulo": "Pitágoras · Terna 7-24-25",
+      "titulo": "Pitágoras · Encuentra la hipotenusa",
       "enunciado": "Un triángulo rectángulo tiene catetos de 7 cm y 24 cm. Encuentra la hipotenusa:",
-      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>a² + b² = c²</span></div>"
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>c = √(a² + b²)</span></div>"
     },
     {
       "tipo": "practica",
@@ -161,6 +161,11 @@
       "titulo": "Geometría · Área y perímetro de un rectángulo",
       "enunciado": "Un rectángulo mide 18 cm de largo y 12 cm de ancho. Calcula su área y su perímetro:",
       "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>A = bh; P = 2b + 2h</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Geometría · Jardín rectangular (aplicación real)",
+      "enunciado": "Una familia quiere cubrir con césped un jardín rectangular de 10 m de largo por 6 m de ancho y poner una cerca alrededor. ¿Cuántos metros cuadrados de césped necesita y cuántos metros de cerca?"
     },
     {
       "tipo": "ejemplo",
