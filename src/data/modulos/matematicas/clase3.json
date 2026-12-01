@@ -90,19 +90,19 @@
       "ejercicios": [
         {
           "pregunta": "Convierte 210° a radianes.",
-          "respuesta": "210° · π/180 = 7π/6 rad."
+          "respuesta": "210° · 3.14/180 ≈ 3.66 rad."
         },
         {
           "pregunta": "Convierte 3π/4 radianes a grados.",
-          "respuesta": "3π/4 · 180/π = 135°."
+          "respuesta": "135°."
         },
         {
           "pregunta": "¿Cuántos radianes mide el complemento de 42°?",
-          "respuesta": "El complemento es 48°; 48° · π/180 = 4π/15 rad."
+          "respuesta": "El complemento es 48°; 48° · 3.14/180 ≈ 0.84 rad."
         },
         {
           "pregunta": "Convierte 120° a radianes.",
-          "respuesta": "2π/3 rad."
+          "respuesta": "2.09 rad."
         }
       ]
     },
@@ -188,16 +188,16 @@
           "respuesta": "120 cm²."
         },
         {
-          "pregunta": "Calcula el área de un círculo de radio 7 cm. Deja la respuesta en términos de π.",
-          "respuesta": "49π cm²."
+          "pregunta": "Calcula el área de un círculo de radio 7 cm. Expresa la respuesta en decimal.",
+          "respuesta": "49 × 3.14 = 153.86 cm²."
         },
         {
-          "pregunta": "Calcula el volumen de un cilindro de radio 3 cm y altura 8 cm. Deja la respuesta en términos de π.",
-          "respuesta": "72π cm³."
+          "pregunta": "Calcula el volumen de un cilindro de radio 3 cm y altura 8 cm. Expresa la respuesta en decimal.",
+          "respuesta": "72 × 3.14 = 226.08 cm³."
         },
         {
-          "pregunta": "Calcula el perímetro de un círculo de radio 6 cm. Deja la respuesta en términos de π.",
-          "respuesta": "12π cm."
+          "pregunta": "Calcula el perímetro de un círculo de radio 6 cm. Expresa la respuesta en decimal.",
+          "respuesta": "12 × 3.14 = 37.68 cm."
         }
       ]
     },
