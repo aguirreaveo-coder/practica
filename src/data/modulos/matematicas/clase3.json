@@ -89,20 +89,20 @@
       "titulo": "Resuelve · Grados y radianes · 10 minutos",
       "ejercicios": [
         {
-          "pregunta": "Convierte 255° a radianes.",
-          "respuesta": "255° · π/180 = 17π/12 rad."
+          "pregunta": "Convierte 210° a radianes.",
+          "respuesta": "210° · π/180 = 7π/6 rad."
         },
         {
-          "pregunta": "Convierte π/2 radianes a grados.",
-          "respuesta": "π/2 · 180/π = 90°."
+          "pregunta": "Convierte 3π/4 radianes a grados.",
+          "respuesta": "3π/4 · 180/π = 135°."
         },
         {
-          "pregunta": "¿Cuántos radianes mide el complemento de 65°?",
-          "respuesta": "El complemento es 25°; 25° · π/180 = 5π/36 rad."
+          "pregunta": "¿Cuántos radianes mide el complemento de 42°?",
+          "respuesta": "El complemento es 48°; 48° · π/180 = 4π/15 rad."
         },
         {
-          "pregunta": "Convierte 150° a radianes.",
-          "respuesta": "5π/6 rad."
+          "pregunta": "Convierte 120° a radianes.",
+          "respuesta": "2π/3 rad."
         }
       ]
     },
@@ -134,12 +134,12 @@
       "titulo": "Resuelve · Teorema de Pitágoras · 10 minutos",
       "ejercicios": [
         {
-          "pregunta": "La hipotenusa mide 17 cm y un cateto 8 cm. ¿Cuánto mide el otro cateto?",
-          "respuesta": "15 cm."
+          "pregunta": "La hipotenusa mide 29 cm y un cateto 21 cm. ¿Cuánto mide el otro cateto?",
+          "respuesta": "20 cm."
         },
         {
-          "pregunta": "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?",
-          "respuesta": "10 cm."
+          "pregunta": "Un triángulo rectángulo tiene catetos de 10 cm y 24 cm. ¿Cuánto mide la hipotenusa?",
+          "respuesta": "26 cm."
         },
         {
           "pregunta": "En un triángulo rectángulo, los catetos miden 5 cm y 12 cm. ¿Cuánto mide la hipotenusa?",
@@ -184,20 +184,20 @@
       "titulo": "Resuelve · Áreas, perímetros y volúmenes · 10 minutos",
       "ejercicios": [
         {
-          "pregunta": "Calcula el área de un rectángulo de 18 cm por 12 cm.",
-          "respuesta": "216 cm²."
+          "pregunta": "Calcula el área de un rectángulo de 15 cm por 8 cm.",
+          "respuesta": "120 cm²."
         },
         {
-          "pregunta": "Calcula el área de un círculo de radio 5 cm. Deja la respuesta en términos de π.",
-          "respuesta": "25π cm²."
+          "pregunta": "Calcula el área de un círculo de radio 7 cm. Deja la respuesta en términos de π.",
+          "respuesta": "49π cm²."
         },
         {
-          "pregunta": "Calcula el volumen de un cilindro de radio 4 cm y altura 10 cm. Deja la respuesta en términos de π.",
-          "respuesta": "160π cm³."
+          "pregunta": "Calcula el volumen de un cilindro de radio 3 cm y altura 8 cm. Deja la respuesta en términos de π.",
+          "respuesta": "72π cm³."
         },
         {
-          "pregunta": "Calcula el perímetro de un círculo de radio 5 cm. Deja la respuesta en términos de π.",
-          "respuesta": "10π cm."
+          "pregunta": "Calcula el perímetro de un círculo de radio 6 cm. Deja la respuesta en términos de π.",
+          "respuesta": "12π cm."
         }
       ]
     },
