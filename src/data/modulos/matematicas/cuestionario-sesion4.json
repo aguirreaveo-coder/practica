@@ -1,11 +1,141 @@
 {
-  "titulo": "Cuestionario Sesión 1: Geografía",
+  "titulo": "Cuestionario Sesión 4: Geometría analítica y sistemas de ecuaciones",
   "preguntas": [
     {
-      "pregunta": "Pregunta en construcción",
-      "opciones": ["A", "B", "C", "D"],
+      "numero": 1,
+      "pregunta": "¿En qué cuadrante se ubica el punto P(−3, 4)?",
+      "opciones": ["I", "II", "III", "IV"],
+      "correcta": 1,
+      "explicacion": "La coordenada x es negativa y la coordenada y es positiva; por eso P se encuentra en el cuadrante II."
+    },
+    {
+      "numero": 2,
+      "pregunta": "¿Dónde se ubica el punto Q(0, −5)?",
+      "opciones": ["Eje x", "Eje y", "Cuadrante II", "Origen"],
+      "correcta": 1,
+      "explicacion": "Cuando x = 0, el punto se encuentra sobre el eje y. Como y = −5, no es el origen."
+    },
+    {
+      "numero": 3,
+      "pregunta": "Calcula la distancia entre A(1, 2) y B(4, 6).",
+      "opciones": ["5 unidades", "6 unidades", "7 unidades", "√13 unidades"],
       "correcta": 0,
-      "explicacion": "Se completará con preguntas reales."
+      "explicacion": "d = √[(4 − 1)² + (6 − 2)²] = √(9 + 16) = √25 = 5."
+    },
+    {
+      "numero": 4,
+      "pregunta": "Calcula la distancia entre A(−2, 1) y B(4, 1).",
+      "opciones": ["6 unidades", "5 unidades", "7 unidades", "10 unidades"],
+      "correcta": 0,
+      "explicacion": "Los puntos tienen la misma coordenada y. La distancia horizontal es |4 − (−2)| = 6 unidades."
+    },
+    {
+      "numero": 5,
+      "pregunta": "¿Cuál fórmula permite calcular la distancia entre P(x₁, y₁) y Q(x₂, y₂)?",
+      "opciones": [
+        "d = √[(x₂ − x₁)² + (y₂ − y₁)²]",
+        "d = (x₂ − x₁)² + (y₂ − y₁)²",
+        "d = √[(x₂ + x₁)² + (y₂ + y₁)²]",
+        "d = (x₂ − x₁) + (y₂ − y₁)"
+      ],
+      "correcta": 0,
+      "explicacion": "La fórmula aplica el teorema de Pitágoras a las diferencias horizontal y vertical entre los puntos."
+    },
+    {
+      "numero": 6,
+      "pregunta": "Encuentra el punto medio entre A(2, 3) y B(8, 7).",
+      "opciones": ["(5, 5)", "(10, 10)", "(3, 2)", "(4, 5)"],
+      "correcta": 0,
+      "explicacion": "M = ((2 + 8)/2, (3 + 7)/2) = (5, 5)."
+    },
+    {
+      "numero": 7,
+      "pregunta": "Encuentra el punto medio entre P(−4, 6) y Q(2, 0).",
+      "opciones": ["(1, 3)", "(−1, 3)", "(−3, 1)", "(−1, 6)"],
+      "correcta": 1,
+      "explicacion": "M = ((−4 + 2)/2, (6 + 0)/2) = (−1, 3)."
+    },
+    {
+      "numero": 8,
+      "pregunta": "¿Cuál es la fórmula del punto medio entre (x₁, y₁) y (x₂, y₂)?",
+      "opciones": [
+        "M = ((x₁ + x₂)/2, (y₁ + y₂)/2)",
+        "M = ((x₂ − x₁)/2, (y₂ − y₁)/2)",
+        "M = (x₁ + x₂, y₁ + y₂)",
+        "M = ((x₁ − x₂)/2, (y₁ − y₂)/2)"
+      ],
+      "correcta": 0,
+      "explicacion": "El punto medio se obtiene promediando las coordenadas x y, por separado, las coordenadas y."
+    },
+    {
+      "numero": 9,
+      "pregunta": "Encuentra el punto medio entre A(1, −2) y B(5, 4).",
+      "opciones": ["(6, 2)", "(2, 3)", "(3, 2)", "(3, 1)"],
+      "correcta": 3,
+      "explicacion": "M = ((1 + 5)/2, (−2 + 4)/2) = (3, 1)."
+    },
+    {
+      "numero": 10,
+      "pregunta": "Calcula la pendiente de la recta que pasa por P(2, 3) y Q(6, 11).",
+      "opciones": ["1/2", "2", "−2", "4"],
+      "correcta": 1,
+      "explicacion": "m = (11 − 3)/(6 − 2) = 8/4 = 2."
+    },
+    {
+      "numero": 11,
+      "pregunta": "Calcula la pendiente de la recta que pasa por A(−1, 5) y B(3, −3).",
+      "opciones": ["−2", "2", "−1", "1"],
+      "correcta": 0,
+      "explicacion": "m = (−3 − 5)/(3 − (−1)) = −8/4 = −2."
+    },
+    {
+      "numero": 12,
+      "pregunta": "¿Qué ocurre con la pendiente de una recta vertical que pasa por (3, 1) y (3, 7)?",
+      "opciones": ["Es 0", "No está definida", "Es 1", "Es −6"],
+      "correcta": 1,
+      "explicacion": "La pendiente no está definida porque x₂ − x₁ = 3 − 3 = 0; no se puede dividir entre cero."
+    },
+    {
+      "numero": 13,
+      "pregunta": "¿Cuál es la pendiente de la recta y = 3x − 5?",
+      "opciones": ["3", "−5", "5", "−3"],
+      "correcta": 0,
+      "explicacion": "En la forma y = mx + b, la pendiente es el coeficiente m. En este caso, m = 3."
+    },
+    {
+      "numero": 14,
+      "pregunta": "¿Cuál es la pendiente de la recta y = −2x + 7?",
+      "opciones": ["−2", "7", "2", "−7"],
+      "correcta": 0,
+      "explicacion": "En y = mx + b, el coeficiente de x es la pendiente; por tanto, m = −2."
+    },
+    {
+      "numero": 15,
+      "pregunta": "¿Cuál es la pendiente de la recta 2x + 4y − 8 = 0?",
+      "opciones": ["1/2", "−2", "−1/2", "2"],
+      "correcta": 2,
+      "explicacion": "En Ax + By + C = 0, m = −A/B. Así, m = −2/4 = −1/2."
+    },
+    {
+      "numero": 16,
+      "pregunta": "Resuelve por reducción el sistema x + y = 10; x − y = 4.",
+      "opciones": ["x = 7, y = 3", "x = 3, y = 7", "x = 6, y = 4", "x = 5, y = 5"],
+      "correcta": 0,
+      "explicacion": "Al sumar las ecuaciones se obtiene 2x = 14, así que x = 7. Al sustituir, y = 3."
+    },
+    {
+      "numero": 17,
+      "pregunta": "Resuelve por reducción el sistema 2x + y = 11; x − y = 1.",
+      "opciones": ["x = 3, y = 4", "x = 4, y = 2", "x = 4, y = 3", "x = 5, y = 1"],
+      "correcta": 2,
+      "explicacion": "Al sumar las ecuaciones se obtiene 3x = 12, de donde x = 4. Al sustituir, y = 3."
+    },
+    {
+      "numero": 18,
+      "pregunta": "Resuelve por reducción el sistema 3x + 2y = 16; 2x − 2y = 4.",
+      "opciones": ["x = 2, y = 5", "x = 4, y = 2", "x = 3, y = 3", "x = 5, y = 1"],
+      "correcta": 1,
+      "explicacion": "Al sumar las ecuaciones se obtiene 5x = 20, por lo que x = 4. Al sustituir, y = 2."
     }
   ]
 }

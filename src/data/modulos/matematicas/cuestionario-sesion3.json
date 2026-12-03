@@ -1,11 +1,145 @@
 {
-  "titulo": "Cuestionario Sesión 1: Geografía",
+  "titulo": "Cuestionario Sesión 3: Ángulos, radianes, teorema de Pitágoras y geometría",
   "preguntas": [
     {
-      "pregunta": "Pregunta en construcción",
-      "opciones": ["A", "B", "C", "D"],
+      "numero": 1,
+      "pregunta": "¿Cuánto mide el complemento de un ángulo de 38°?",
+      "opciones": ["52°", "48°", "62°", "142°"],
       "correcta": 0,
-      "explicacion": "Se completará con preguntas reales."
+      "explicacion": "Los ángulos complementarios suman 90°. Entonces, 90° − 38° = 52°."
+    },
+    {
+      "numero": 2,
+      "pregunta": "¿Cuánto mide el suplemento de un ángulo de 127°?",
+      "opciones": ["53°", "63°", "127°", "307°"],
+      "correcta": 0,
+      "explicacion": "Los ángulos suplementarios suman 180°. Entonces, 180° − 127° = 53°."
+    },
+    {
+      "numero": 3,
+      "pregunta": "Dos ángulos de un triángulo miden 47° y 68°. ¿Cuánto mide el tercero?",
+      "opciones": ["55°", "65°", "75°", "85°"],
+      "correcta": 1,
+      "explicacion": "Los ángulos interiores de un triángulo suman 180°. El tercero mide 180° − 47° − 68° = 65°."
+    },
+    {
+      "numero": 4,
+      "pregunta": "¿Qué par de ángulos es complementario?",
+      "opciones": ["40° y 50°", "40° y 60°", "80° y 30°", "45° y 145°"],
+      "correcta": 0,
+      "explicacion": "Un par de ángulos es complementario cuando su suma es 90°; 40° + 50° = 90°."
+    },
+    {
+      "numero": 5,
+      "pregunta": "¿A cuántos radianes equivalen 180°?",
+      "opciones": ["π/2 rad", "π rad", "2π rad", "180π rad"],
+      "correcta": 1,
+      "explicacion": "La equivalencia fundamental entre grados y radianes es 180° = π rad."
+    },
+    {
+      "numero": 6,
+      "pregunta": "Convierte 150° a radianes y simplifica.",
+      "opciones": ["5π/6 rad", "3π/4 rad", "2π/3 rad", "6π/5 rad"],
+      "correcta": 0,
+      "explicacion": "150° · π/180° = 150π/180 = 5π/6 rad."
+    },
+    {
+      "numero": 7,
+      "pregunta": "Convierte 225° a radianes y simplifica.",
+      "opciones": ["3π/4 rad", "5π/4 rad", "4π/5 rad", "7π/6 rad"],
+      "correcta": 1,
+      "explicacion": "225° · π/180° = 225π/180 = 5π/4 rad."
+    },
+    {
+      "numero": 8,
+      "pregunta": "¿Cuántos grados equivalen a 3π/4 radianes?",
+      "opciones": ["45°", "90°", "135°", "270°"],
+      "correcta": 2,
+      "explicacion": "3π/4 · 180°/π = 3 · 45° = 135°."
+    },
+    {
+      "numero": 9,
+      "pregunta": "¿Cuántos grados equivalen a π/6 radianes?",
+      "opciones": ["15°", "30°", "60°", "90°"],
+      "correcta": 1,
+      "explicacion": "π/6 · 180°/π = 180°/6 = 30°."
+    },
+    {
+      "numero": 10,
+      "pregunta": "Expresa en radianes el complemento de 60°.",
+      "opciones": ["π/3 rad", "π/6 rad", "2π/3 rad", "5π/6 rad"],
+      "correcta": 1,
+      "explicacion": "El complemento de 60° es 30°. Como 30° equivale a π/6 rad, esa es la respuesta."
+    },
+    {
+      "numero": 11,
+      "pregunta": "¿Cuál es la relación del teorema de Pitágoras para los catetos a y b y la hipotenusa c?",
+      "opciones": ["a² + b² = c²", "a + b = c", "a² − b² = c²", "2a + 2b = c"],
+      "correcta": 0,
+      "explicacion": "En un triángulo rectángulo, la suma de los cuadrados de los catetos es igual al cuadrado de la hipotenusa."
+    },
+    {
+      "numero": 12,
+      "pregunta": "Un triángulo rectángulo tiene catetos de 9 cm y 12 cm. ¿Cuánto mide la hipotenusa?",
+      "opciones": ["12 cm", "15 cm", "18 cm", "21 cm"],
+      "correcta": 1,
+      "explicacion": "c = √(9² + 12²) = √(81 + 144) = √225 = 15 cm."
+    },
+    {
+      "numero": 13,
+      "pregunta": "La hipotenusa mide 25 cm y un cateto mide 7 cm. ¿Cuánto mide el otro cateto?",
+      "opciones": ["18 cm", "24 cm", "26 cm", "32 cm"],
+      "correcta": 1,
+      "explicacion": "a = √(25² − 7²) = √(625 − 49) = √576 = 24 cm."
+    },
+    {
+      "numero": 14,
+      "pregunta": "La hipotenusa mide 13 cm y un cateto mide 5 cm. ¿Cuánto mide el otro cateto?",
+      "opciones": ["8 cm", "10 cm", "12 cm", "15 cm"],
+      "correcta": 2,
+      "explicacion": "a = √(13² − 5²) = √(169 − 25) = √144 = 12 cm."
+    },
+    {
+      "numero": 15,
+      "pregunta": "¿Cuál es el área de un rectángulo de 18 cm de largo por 12 cm de ancho?",
+      "opciones": ["60 cm²", "108 cm²", "216 cm²", "360 cm²"],
+      "correcta": 2,
+      "explicacion": "El área de un rectángulo es base por altura: 18 · 12 = 216 cm²."
+    },
+    {
+      "numero": 16,
+      "pregunta": "¿Cuál es el perímetro de un rectángulo de 18 cm de largo por 12 cm de ancho?",
+      "opciones": ["24 cm", "30 cm", "60 cm", "216 cm"],
+      "correcta": 2,
+      "explicacion": "El perímetro es 2 veces la suma del largo y el ancho: 2(18 + 12) = 60 cm."
+    },
+    {
+      "numero": 17,
+      "pregunta": "¿Cuál es el área exacta de un círculo de radio 5 cm?",
+      "opciones": ["10π cm²", "25π cm²", "50π cm²", "100π cm²"],
+      "correcta": 1,
+      "explicacion": "El área de un círculo es A = πr². Con r = 5 cm, A = π(5²) = 25π cm²."
+    },
+    {
+      "numero": 18,
+      "pregunta": "¿Cuál es la longitud exacta de una circunferencia de radio 5 cm?",
+      "opciones": ["5π cm", "10π cm", "20π cm", "25π cm"],
+      "correcta": 1,
+      "explicacion": "La longitud de una circunferencia es P = 2πr. Con r = 5 cm, P = 10π cm."
+    },
+    {
+      "numero": 19,
+      "pregunta": "¿Cuál es el volumen exacto de un cilindro de radio 4 cm y altura 10 cm?",
+      "opciones": ["40π cm³", "80π cm³", "160π cm³", "320π cm³"],
+      "correcta": 2,
+      "explicacion": "El volumen de un cilindro es V = πr²h. Entonces, V = π(4²)(10) = 160π cm³."
+    },
+    {
+      "numero": 20,
+      "pregunta": "¿Cuál es el volumen exacto de un cilindro de radio 3 cm y altura 8 cm?",
+      "opciones": ["24π cm³", "48π cm³", "72π cm³", "96π cm³"],
+      "correcta": 2,
+      "explicacion": "V = πr²h = π(3²)(8) = 72π cm³."
     }
   ]
 }
