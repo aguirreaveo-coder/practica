@@ -1,0 +1,251 @@
+{
+  "titulo": "Clase 5: Ecuaciones cuadráticas, derivada, integral y finanzas",
+  "slides": [
+    {
+      "tipo": "contenido",
+      "titulo": "Matemáticas de Bachillerato · Clase 5",
+      "html": "<p class='text-2xl text-slate-800 dark:text-white'>Matemáticas de Bachillerato</p><p class='text-lg text-slate-700 dark:text-slate-200 mt-4'>Clase 5 · Duración: 2 horas</p>"
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "¿Qué veremos?",
+      "html": "<ul class='text-lg'><li>Obtención de vértices de ecuaciones cuadráticas.</li><li>Derivada de un Polinomio.</li><li>Integral de un Polinomio.</li><li>Interés Simple.</li><li>Interés Compuesto.</li></ul><p class='text-lg mt-4'>Resolveremos los ejercicios sin calculadora científica.</p>"
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Tema 17 · Vértice de una parábola",
+      "html": "<p class='text-lg'>Toda ecuación cuadrática de la forma <strong>y = ax² + bx + c</strong> (con a ≠ 0) representa una parábola. Su <strong>vértice</strong> es el punto más alto o más bajo de la curva y se obtiene con:</p><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>x<sub>v</sub> = <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>−b</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>2a</span></span></span></div><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>y<sub>v</sub> = a(x<sub>v</sub>)² + b(x<sub>v</sub>) + c</span></div><p class='text-lg mt-4'>Si <strong>a &gt; 0</strong> la parábola abre hacia arriba (vértice = mínimo). Si <strong>a &lt; 0</strong> abre hacia abajo (vértice = máximo). Usa el simulador para cambiar los parámetros y observar el vértice, las raíces y la ordenada al origen.</p>",
+      "simuladorPlano": "parabola"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Vértice · Ejemplo 1",
+      "enunciado": "Encuentra el vértice de y = x² − 4x + 3:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>x<sub>v</sub> = <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>−b</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>2a</span></span></span></div><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>y<sub>v</sub> = a(x<sub>v</sub>)² + b(x<sub>v</sub>) + c</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Vértice · Ejemplo 2",
+      "enunciado": "Encuentra el vértice de y = −2x² + 8x − 1:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>x<sub>v</sub> = <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>−b</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>2a</span></span></span></div><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>y<sub>v</sub> = a(x<sub>v</sub>)² + b(x<sub>v</sub>) + c</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Vértice · Ejemplo 3",
+      "enunciado": "Encuentra el vértice de y = 3x² + 6x + 2:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>x<sub>v</sub> = <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>−b</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>2a</span></span></span></div><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>y<sub>v</sub> = a(x<sub>v</sub>)² + b(x<sub>v</sub>) + c</span></div>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Vértices de ecuaciones cuadráticas · 10 minutos",
+      "ejercicios": [
+        {
+          "pregunta": "Encuentra el vértice de y = x² − 6x + 5.",
+          "respuesta": "V(3, −4)"
+        },
+        {
+          "pregunta": "Encuentra el vértice de y = −x² + 4x + 1.",
+          "respuesta": "V(2, 5)"
+        },
+        {
+          "pregunta": "Encuentra el vértice de y = 2x² − 8x + 7.",
+          "respuesta": "V(2, −1)"
+        },
+        {
+          "pregunta": "Encuentra el vértice de y = x² + 2x.",
+          "respuesta": "V(−1, −1)"
+        }
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Tema 18 · Derivada de un Polinomio",
+      "html": "<p class='text-lg'>La <strong>derivada</strong> mide la razón de cambio de una función. Para polinomios usamos la <strong>regla de la potencia</strong>:</p><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'><span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>d</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>dx</span></span> (xⁿ) = n·xⁿ⁻¹</span></div><p class='text-lg'>Reglas básicas:</p><ul class='text-lg'><li>La derivada de una constante es 0.</li><li>La derivada de x es 1.</li><li>La derivada de una suma es la suma de las derivadas.</li><li>El coeficiente multiplica a la derivada.</li></ul><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'><span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>d</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>dx</span></span> (axⁿ) = a·n·xⁿ⁻¹</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Derivada de un Polinomio · Ejemplo 1",
+      "enunciado": "Deriva f(x) = 3x⁴ − 2x² + 5x − 7:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'><span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>d</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>dx</span></span> (axⁿ) = a·n·xⁿ⁻¹</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Derivada de un Polinomio · Ejemplo 2",
+      "enunciado": "Deriva f(x) = x³ + 6x² − 4:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'><span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>d</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>dx</span></span> (axⁿ) = a·n·xⁿ⁻¹</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Derivada de un Polinomio · Ejemplo 3",
+      "enunciado": "Deriva f(x) = 5x² − 8x + 1:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'><span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>d</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>dx</span></span> (axⁿ) = a·n·xⁿ⁻¹</span></div>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Derivada de un Polinomio · 10 minutos",
+      "ejercicios": [
+        {
+          "pregunta": "Deriva f(x) = 4x³ − 3x + 2.",
+          "respuesta": "f'(x) = 12x² − 3"
+        },
+        {
+          "pregunta": "Deriva f(x) = x⁵ − 2x² + 7.",
+          "respuesta": "f'(x) = 5x⁴ − 4x"
+        },
+        {
+          "pregunta": "Deriva f(x) = −2x⁴ + 6x³ − x.",
+          "respuesta": "f'(x) = −8x³ + 18x² − 1"
+        },
+        {
+          "pregunta": "Deriva f(x) = 9x² + 4x − 11.",
+          "respuesta": "f'(x) = 18x + 4"
+        }
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Tema 19 · Integral de un Polinomio",
+      "html": "<p class='text-lg'>La <strong>integral indefinida</strong> es la operación inversa de la derivada. Para polinomios usamos la <strong>regla de la potencia inversa</strong>:</p><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>∫ xⁿ dx = <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>xⁿ⁺¹</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>n + 1</span></span> + C</span></div><p class='text-lg'>Reglas básicas:</p><ul class='text-lg'><li>La integral de una constante k es kx + C.</li><li>La integral de una suma es la suma de las integrales.</li><li>El coeficiente multiplica a la integral.</li><li>Siempre se agrega la constante de integración <strong>C</strong>.</li></ul><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>∫ axⁿ dx = a · <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>xⁿ⁺¹</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>n + 1</span></span> + C</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Integral de un Polinomio · Ejemplo 1",
+      "enunciado": "Integra ∫ (3x² − 4x + 5) dx:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>∫ axⁿ dx = a · <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>xⁿ⁺¹</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>n + 1</span></span> + C</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Integral de un Polinomio · Ejemplo 2",
+      "enunciado": "Integra ∫ (6x² + 2x − 3) dx:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>∫ axⁿ dx = a · <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>xⁿ⁺¹</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>n + 1</span></span> + C</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Integral de un Polinomio · Ejemplo 3",
+      "enunciado": "Integra ∫ (8x³ − 2x) dx:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>∫ axⁿ dx = a · <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>xⁿ⁺¹</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>n + 1</span></span> + C</span></div>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Integral de un Polinomio · 10 minutos",
+      "ejercicios": [
+        {
+          "pregunta": "Integra ∫ (4x³ + 6x) dx.",
+          "respuesta": "x⁴ + 3x² + C"
+        },
+        {
+          "pregunta": "Integra ∫ (10x⁴ − 2x + 7) dx.",
+          "respuesta": "2x⁵ − x² + 7x + C"
+        },
+        {
+          "pregunta": "Integra ∫ (9x² − 4x + 1) dx.",
+          "respuesta": "3x³ − 2x² + x + C"
+        },
+        {
+          "pregunta": "Integra ∫ (12x³ + 6x²) dx.",
+          "respuesta": "3x⁴ + 2x³ + C"
+        }
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Tema 20 · Interés Simple",
+      "html": "<p class='text-lg'>El <strong>interés simple</strong> se calcula únicamente sobre el capital inicial:</p><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>I = C · r · t</span></div><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>M = C + I = C(1 + r·t)</span></div><p class='text-lg'>Donde <strong>C</strong> es el capital, <strong>r</strong> la tasa de interés (en decimal) y <strong>t</strong> el tiempo en años. <strong>M</strong> es el monto final.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Interés Simple · Ejemplo 1",
+      "enunciado": "Calcula el interés simple de $1,000 al 5% anual durante 3 años:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>I = C · r · t</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Interés Simple · Ejemplo 2",
+      "enunciado": "¿Cuál es el monto final de $2,500 al 4% anual durante 2 años?",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>M = C(1 + r·t)</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Interés Simple · Ejemplo 3",
+      "enunciado": "Calcula el interés de $800 al 6% anual durante 18 meses:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-flex;align-items:center;gap:0.3em;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>I = C · r · t ; t = <span style='display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;'><span style='padding:0 0.2em;'>meses</span><span style='width:100%;border-top:2px solid currentColor;'></span><span style='padding:0 0.2em;'>12</span></span></span></div>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Interés Simple · 10 minutos",
+      "ejercicios": [
+        {
+          "pregunta": "Calcula el interés simple de $1,500 al 3% anual durante 4 años.",
+          "respuesta": "$180"
+        },
+        {
+          "pregunta": "¿Cuál es el monto final de $5,000 al 2% anual durante 5 años?",
+          "respuesta": "$5,500"
+        },
+        {
+          "pregunta": "Calcula el interés de $600 al 8% anual durante 9 meses.",
+          "respuesta": "$36"
+        },
+        {
+          "pregunta": "¿Qué capital produce $90 de interés al 6% anual en 3 años?",
+          "respuesta": "$500"
+        }
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Tema 21 · Interés Compuesto",
+      "html": "<p class='text-lg'>El <strong>interés compuesto</strong> se calcula sobre el capital inicial <strong>y</strong> sobre los intereses acumulados:</p><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>M = C(1 + r)ᵗ</span></div><div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>I = M − C</span></div><p class='text-lg'>Donde <strong>M</strong> es el monto final, <strong>C</strong> el capital, <strong>r</strong> la tasa (decimal) y <strong>t</strong> el tiempo en años. A diferencia del interés simple, aquí los intereses generan nuevos intereses.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Interés Compuesto · Ejemplo 1",
+      "enunciado": "Calcula el monto final de $1,000 al 5% anual durante 3 años con interés compuesto:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>M = C(1 + r)ᵗ</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Interés Compuesto · Ejemplo 2",
+      "enunciado": "¿Cuál es el monto final de $2,000 al 4% anual durante 2 años?",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>M = C(1 + r)ᵗ</span></div>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Interés Compuesto · Ejemplo 3",
+      "enunciado": "Calcula el interés compuesto de $500 al 10% anual durante 2 años:",
+      "html": "<div style='margin:0.75rem 0;text-align:center;'><span style='display:inline-block;background-color:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);border-radius:0.375rem;padding:0.5rem 1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:1.125rem;' class='text-slate-900 dark:text-white'>M = C(1 + r)ᵗ ; I = M − C</span></div>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Interés Compuesto · 10 minutos",
+      "ejercicios": [
+        {
+          "pregunta": "Calcula el monto final de $1,200 al 3% anual durante 2 años con interés compuesto.",
+          "respuesta": "$1,273.08"
+        },
+        {
+          "pregunta": "¿Cuál es el interés compuesto de $800 al 5% anual durante 3 años?",
+          "respuesta": "$126.10"
+        },
+        {
+          "pregunta": "Calcula el monto final de $3,000 al 2% anual durante 4 años.",
+          "respuesta": "$3,247.30"
+        },
+        {
+          "pregunta": "¿Qué capital se convierte en $1,210 al 10% anual en 2 años con interés compuesto?",
+          "respuesta": "$1,000"
+        }
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Temas para casa",
+      "html": "<p class='text-lg'>Repasa estos contenidos antes de la siguiente clase:</p><ul class='text-lg'><li>Leyes de los logaritmos.</li><li>Tipos de funciones.</li></ul><p class='text-lg mt-4'>Resuelve también el cuestionario de la Sesión 5 y revisa el respuestario indicado en el material.</p>"
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Fin de la Clase 5",
+      "html": "<p class='text-2xl text-slate-800 dark:text-white'>Fin de la Clase 5</p><p class='text-lg text-slate-700 dark:text-slate-200 mt-4'>Vértices de ecuaciones cuadráticas, derivada de un polinomio, integral de un polinomio, interés simple e interés compuesto.</p><p class='text-lg text-slate-700 dark:text-slate-200 mt-6'>Continúa con la Clase 6.</p>"
+    }
+  ]
+}

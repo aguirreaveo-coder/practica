@@ -14,6 +14,7 @@ function Slideshow({ clase, onSalir }) {
   const [indice, setIndice] = useState(0)
   const [pizarronAbierto, setPizarronAbierto] = useState(false)
   const [calculadoraAbierta, setCalculadoraAbierta] = useState(false)
+  const [contenedorOverlay, setContenedorOverlay] = useState(null)
   const total = clase.slides.length
   const slide = clase.slides[indice]
 
@@ -78,16 +79,18 @@ function Slideshow({ clase, onSalir }) {
           />
         </div>
 
-        {/* Contenido con scroll interno */}
-        <main className="flex-1 min-h-0 overflow-y-auto px-6 py-4 flex items-start justify-center">
-          <div className="w-full max-w-3xl">
-            {renderizarSlide()}
-          </div>
-        </main>
+        {/* Contenido con scroll interno y capa de dibujo */}
+        <div ref={setContenedorOverlay} className="relative flex-1 min-h-0">
+          <main className="absolute inset-0 overflow-y-auto px-6 py-4 flex items-start justify-center">
+            <div className="w-full max-w-3xl">
+              {renderizarSlide()}
+            </div>
+          </main>
+        </div>
 
         {/* Footer compacto */}
         <footer className="shrink-0 px-4 py-1 border-t border-slate-300 dark:border-white/10 flex items-center justify-between bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-sm">
-          <div className="relative flex items-center gap-2">
+          <div className="relative z-40 flex items-center gap-2">
             <button
               onClick={anterior}
               disabled={indice === 0}
@@ -98,8 +101,13 @@ function Slideshow({ clase, onSalir }) {
             <button
               type="button"
               onClick={() => setCalculadoraAbierta((abierta) => !abierta)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
+              className={`flex h-8 w-8 items-center justify-center rounded-md border transition-all duration-200 ease-out ${
+                calculadoraAbierta
+                  ? 'border-blue-600 bg-blue-600 text-white shadow-md shadow-blue-500/30 animacion-activacion-boton'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+              }`}
               aria-label={calculadoraAbierta ? 'Cerrar calculadora' : 'Abrir calculadora'}
+              aria-pressed={calculadoraAbierta}
               title="Calculadora"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -107,18 +115,31 @@ function Slideshow({ clase, onSalir }) {
                 <path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
               </svg>
             </button>
-            <button
-              type="button"
-              onClick={() => setPizarronAbierto(true)}
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10"
-              aria-label="Abrir pizarrón"
-              title="Abrir pizarrón"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="4" width="18" height="13" rx="1.5" />
-                <path d="M7 21h10M12 17v4M7 8h10" />
-              </svg>
-            </button>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setPizarronAbierto((abierto) => !abierto)}
+                className={`flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${
+                  pizarronAbierto
+                    ? 'border-blue-600 bg-blue-600 text-white animacion-activacion-boton'
+                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                }`}
+                aria-label={pizarronAbierto ? 'Desactivar pizarra' : 'Activar pizarra'}
+                aria-pressed={pizarronAbierto}
+                title={pizarronAbierto ? 'Desactivar pizarra' : 'Activar pizarra'}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="4" width="18" height="13" rx="1.5" />
+                  <path d="M7 21h10M12 17v4M7 8h10" />
+                </svg>
+              </button>
+              <Pizarron
+                abierto={pizarronAbierto}
+                onCerrar={() => setPizarronAbierto(false)}
+                slideId={`${clase.titulo}-${indice}`}
+                contenedorOverlay={contenedorOverlay}
+              />
+            </div>
             {calculadoraAbierta && (
               <Calculadora onCerrar={() => setCalculadoraAbierta(false)} />
             )}
@@ -136,12 +157,6 @@ function Slideshow({ clase, onSalir }) {
         </footer>
       </div>
 
-      {/* Pizarrón overlay con slideId único por slide */}
-      <Pizarron
-        abierto={pizarronAbierto}
-        onCerrar={() => setPizarronAbierto(false)}
-        slideId={`${clase.titulo}-${indice}`}
-      />
     </div>
   )
 }

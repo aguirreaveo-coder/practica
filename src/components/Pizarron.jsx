@@ -1,281 +1,284 @@
-import { useRef, useState, useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
-function Pizarron({ abierto, onCerrar, slideId }) {
-  const canvasFondoRef = useRef(null)
-  const canvasDibujoRef = useRef(null)
-  const [dibujando, setDibujando] = useState(false)
+const colores = [
+  { valor: '#000000', nombre: 'Negro' },
+  { valor: '#dc2626', nombre: 'Rojo' },
+  { valor: '#2563eb', nombre: 'Azul' },
+  { valor: '#16a34a', nombre: 'Verde' },
+]
+
+function guardarDibujo(canvas, claveGuardado) {
+  try {
+    localStorage.setItem(claveGuardado, canvas.toDataURL('image/png'))
+  } catch (error) {
+    console.warn('No se pudo guardar el pizarrón:', error)
+  }
+}
+
+function Pizarron({
+  abierto,
+  onCerrar,
+  slideId,
+  contenedorOverlay,
+  posicionHerramientas = 'derecha',
+}) {
+  const canvasRef = useRef(null)
+  const dibujandoRef = useRef(false)
+  const ultimoPuntoRef = useRef(null)
   const [color, setColor] = useState('#000000')
-  const [grosor, setGrosor] = useState(3)
+  const [grosor, setGrosor] = useState(4)
   const [borrador, setBorrador] = useState(false)
-  const [ultimoPunto, setUltimoPunto] = useState(null)
-
   const claveGuardado = `pizarron-${slideId || 'general'}`
 
-  // Inicializar los canvas al abrir
   useEffect(() => {
-    if (!abierto) return
+    if (!abierto) return undefined
 
-    const canvasFondo = canvasFondoRef.current
-    const canvasDibujo = canvasDibujoRef.current
-    if (!canvasFondo || !canvasDibujo) return
+    const canvas = canvasRef.current
+    const contenedor = canvas?.parentElement
+    if (!canvas || !contenedor) return undefined
 
-    const ctxFondo = canvasFondo.getContext('2d')
-    const ctxDibujo = canvasDibujo.getContext('2d')
+    let dibujoCargado = false
+    let cargaCancelada = false
+    const contexto = canvas.getContext('2d')
 
-    // Ajustar tamaño de ambos canvas al contenedor
-    const rect = canvasFondo.parentElement.getBoundingClientRect()
-    canvasFondo.width = rect.width
-    canvasFondo.height = rect.height
-    canvasDibujo.width = rect.width
-    canvasDibujo.height = rect.height
+    const ajustarTamano = (conservarDibujo) => {
+      const rect = contenedor.getBoundingClientRect()
+      const ancho = Math.max(1, Math.round(rect.width))
+      const alto = Math.max(1, Math.round(rect.height))
+      if (canvas.width === ancho && canvas.height === alto) return
 
-    // Dibujar la cuadrícula en el canvas de fondo (no se borra nunca)
-    dibujarCuadricula(ctxFondo, canvasFondo.width, canvasFondo.height)
-
-    // Cargar dibujo guardado en el canvas de dibujo
-    const guardado = localStorage.getItem(claveGuardado)
-    if (guardado) {
-      const img = new Image()
-      img.onload = () => {
-        ctxDibujo.drawImage(img, 0, 0)
+      let copia
+      if (conservarDibujo && dibujoCargado && canvas.width && canvas.height) {
+        copia = document.createElement('canvas')
+        copia.width = canvas.width
+        copia.height = canvas.height
+        copia.getContext('2d').drawImage(canvas, 0, 0)
       }
-      img.src = guardado
+
+      canvas.width = ancho
+      canvas.height = alto
+      if (copia) {
+        contexto.drawImage(copia, 0, 0, ancho, alto)
+        guardarDibujo(canvas, claveGuardado)
+      }
+    }
+
+    ajustarTamano(false)
+    contexto.clearRect(0, 0, canvas.width, canvas.height)
+
+    let dibujoGuardado
+    try {
+      dibujoGuardado = localStorage.getItem(claveGuardado)
+    } catch (error) {
+      console.warn('No se pudo cargar el pizarrón:', error)
+    }
+
+    if (dibujoGuardado) {
+      const imagen = new Image()
+      imagen.onload = () => {
+        if (cargaCancelada || canvasRef.current !== canvas) return
+        contexto.drawImage(imagen, 0, 0, canvas.width, canvas.height)
+        dibujoCargado = true
+      }
+      imagen.onerror = () => {
+        console.warn('No se pudo restaurar el dibujo guardado del pizarrón.')
+      }
+      imagen.src = dibujoGuardado
     } else {
-      ctxDibujo.clearRect(0, 0, canvasDibujo.width, canvasDibujo.height)
+      dibujoCargado = true
+    }
+
+    const observador = new ResizeObserver(() => ajustarTamano(true))
+    observador.observe(contenedor)
+
+    return () => {
+      cargaCancelada = true
+      observador.disconnect()
     }
   }, [abierto, claveGuardado])
 
-  // Cerrar con Escape
   useEffect(() => {
-    if (!abierto) return
-    const manejar = (e) => {
-      if (e.key === 'Escape') onCerrar()
+    if (!abierto) return undefined
+    const manejar = (evento) => {
+      if (evento.key === 'Escape') onCerrar()
     }
     window.addEventListener('keydown', manejar)
     return () => window.removeEventListener('keydown', manejar)
   }, [abierto, onCerrar])
 
-  const dibujarCuadricula = (ctx, ancho, alto) => {
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, ancho, alto)
-
-    ctx.strokeStyle = 'rgba(100, 116, 139, 0.16)'
-    ctx.lineWidth = 1
-    const paso = 18
-
-    for (let x = 0; x <= ancho; x += paso) {
-      ctx.beginPath()
-      ctx.moveTo(x, 0)
-      ctx.lineTo(x, alto)
-      ctx.stroke()
-    }
-
-    for (let y = 0; y <= alto; y += paso) {
-      ctx.beginPath()
-      ctx.moveTo(0, y)
-      ctx.lineTo(ancho, y)
-      ctx.stroke()
-    }
-  }
-
-  const obtenerPunto = (e) => {
-    const canvas = canvasDibujoRef.current
+  const obtenerPunto = (evento, canvas) => {
     const rect = canvas.getBoundingClientRect()
-    const clienteX = e.touches ? e.touches[0].clientX : e.clientX
-    const clienteY = e.touches ? e.touches[0].clientY : e.clientY
     return {
-      x: clienteX - rect.left,
-      y: clienteY - rect.top,
+      x: ((evento.clientX - rect.left) / rect.width) * canvas.width,
+      y: ((evento.clientY - rect.top) / rect.height) * canvas.height,
     }
   }
 
-  const empezarDibujo = (e) => {
-    e.preventDefault()
-    setDibujando(true)
-    setUltimoPunto(obtenerPunto(e))
+  const prepararTrazo = (contexto) => {
+    contexto.globalCompositeOperation = borrador ? 'destination-out' : 'source-over'
+    contexto.strokeStyle = color
+    contexto.lineWidth = borrador ? grosor * 6 : grosor
+    contexto.lineCap = 'round'
+    contexto.lineJoin = 'round'
   }
 
-  const dibujar = (e) => {
-    if (!dibujando) return
-    e.preventDefault()
-
-    const canvas = canvasDibujoRef.current
-    const ctx = canvas.getContext('2d')
-    const punto = obtenerPunto(e)
-
-    if (borrador) {
-      // Borrador real: elimina píxeles del canvas de dibujo
-      // La cuadrícula del canvas de fondo permanece intacta
-      ctx.globalCompositeOperation = 'destination-out'
-      ctx.lineWidth = grosor * 6
-    } else {
-      ctx.globalCompositeOperation = 'source-over'
-      ctx.strokeStyle = color
-      ctx.lineWidth = grosor
-    }
-
-    ctx.lineCap = 'round'
-    ctx.lineJoin = 'round'
-
-    ctx.beginPath()
-    ctx.moveTo(ultimoPunto.x, ultimoPunto.y)
-    ctx.lineTo(punto.x, punto.y)
-    ctx.stroke()
-
-    setUltimoPunto(punto)
+  const empezarDibujo = (evento) => {
+    if (evento.button !== 0) return
+    evento.preventDefault()
+    const canvas = evento.currentTarget
+    canvas.setPointerCapture(evento.pointerId)
+    const punto = obtenerPunto(evento, canvas)
+    const contexto = canvas.getContext('2d')
+    prepararTrazo(contexto)
+    contexto.beginPath()
+    contexto.moveTo(punto.x, punto.y)
+    contexto.lineTo(punto.x, punto.y)
+    contexto.stroke()
+    dibujandoRef.current = true
+    ultimoPuntoRef.current = punto
   }
 
-  const terminarDibujo = () => {
-    if (!dibujando) return
-    setDibujando(false)
-    setUltimoPunto(null)
-    // Resetear modo por si acaso
-    const canvas = canvasDibujoRef.current
-    const ctx = canvas.getContext('2d')
-    ctx.globalCompositeOperation = 'source-over'
-    guardar()
+  const dibujar = (evento) => {
+    if (!dibujandoRef.current) return
+    evento.preventDefault()
+    const canvas = evento.currentTarget
+    const punto = obtenerPunto(evento, canvas)
+    const contexto = canvas.getContext('2d')
+    prepararTrazo(contexto)
+    contexto.beginPath()
+    contexto.moveTo(ultimoPuntoRef.current.x, ultimoPuntoRef.current.y)
+    contexto.lineTo(punto.x, punto.y)
+    contexto.stroke()
+    ultimoPuntoRef.current = punto
   }
 
-  const guardar = () => {
-    const canvas = canvasDibujoRef.current
-    if (!canvas) return
-    try {
-      const dataURL = canvas.toDataURL('image/png')
-      localStorage.setItem(claveGuardado, dataURL)
-    } catch (err) {
-      console.warn('No se pudo guardar el pizarrón:', err)
+  const terminarDibujo = (evento) => {
+    if (!dibujandoRef.current) return
+    dibujandoRef.current = false
+    ultimoPuntoRef.current = null
+    const canvas = canvasRef.current
+    canvas.getContext('2d').globalCompositeOperation = 'source-over'
+    guardarDibujo(canvas, claveGuardado)
+    if (canvas.hasPointerCapture(evento.pointerId)) {
+      canvas.releasePointerCapture(evento.pointerId)
     }
   }
 
   const limpiar = () => {
-    const canvas = canvasDibujoRef.current
-    const ctx = canvas.getContext('2d')
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    const canvas = canvasRef.current
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)
     localStorage.removeItem(claveGuardado)
   }
 
-  if (!abierto) return null
+  const clasesPosicion = posicionHerramientas === 'izquierda'
+    ? 'right-0 bottom-full mb-1 sm:bottom-auto sm:right-full sm:top-1/2 sm:mr-2 sm:-translate-y-1/2'
+    : 'left-0 bottom-full mb-1 sm:bottom-auto sm:left-full sm:top-1/2 sm:ml-2 sm:-translate-y-1/2'
 
-  const colores = [
-    { valor: '#000000', nombre: 'Negro' },
-    { valor: '#dc2626', nombre: 'Rojo' },
-    { valor: '#2563eb', nombre: 'Azul' },
-    { valor: '#16a34a', nombre: 'Verde' },
-  ]
+  const capaDibujo = abierto && contenedorOverlay
+    ? createPortal(
+      <div className="pointer-events-none absolute inset-0 z-30">
+        <canvas
+          ref={canvasRef}
+          aria-label="Pizarra transparente para escribir sobre la diapositiva"
+          className={`pointer-events-auto absolute inset-0 h-full w-full touch-none ${
+            borrador ? 'cursor-cell' : 'cursor-crosshair'
+          }`}
+          onPointerDown={empezarDibujo}
+          onPointerMove={dibujar}
+          onPointerUp={terminarDibujo}
+          onPointerCancel={terminarDibujo}
+        />
+      </div>,
+      contenedorOverlay
+    )
+    : null
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4"
-      onClick={onCerrar}
-    >
-      <div
-        className="bg-white rounded-2xl shadow-2xl shadow-slate-950/30 ring-1 ring-slate-900/10 w-full max-w-6xl h-[85vh] flex flex-col overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Barra de herramientas */}
-        <div className="shrink-0 flex items-center justify-between gap-3 px-3 py-1.5 bg-white border-b border-slate-200">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {/* Colores (desactivados si borrador está activo) */}
-            <div className={`flex items-center gap-1 p-0.5 rounded-md bg-slate-100 ${borrador ? 'opacity-40 pointer-events-none' : ''}`}>
-              {colores.map((c) => (
-                <button
-                  key={c.valor}
-                  onClick={() => setColor(c.valor)}
-                  aria-label={`Color ${c.nombre}`}
-                  className={`w-6 h-6 rounded-full border-2 transition-all ${
-                    color === c.valor
-                      ? 'border-blue-600 scale-110 ring-2 ring-blue-500/20'
-                      : 'border-slate-300 hover:scale-105'
-                  }`}
-                  style={{ backgroundColor: c.valor }}
-                  title={c.nombre}
-                />
-              ))}
-            </div>
-
-            {/* Grosores */}
-            <div className="flex items-center gap-0.5 p-0.5 rounded-md bg-slate-100">
-              {[2, 4, 8].map((g) => (
-                <button
-                  key={g}
-                  onClick={() => setGrosor(g)}
-                  aria-label={`Grosor ${g}`}
-                  className={`w-7 h-6 rounded-md flex items-center justify-center transition-all ${
-                    grosor === g
-                      ? 'bg-white shadow-sm ring-1 ring-slate-300'
-                      : 'hover:bg-white/80'
-                  }`}
-                  title={`Grosor ${g}`}
-                >
-                  <span
-                    className={`rounded-full ${
-                      grosor === g ? 'bg-blue-600' : 'bg-slate-600'
-                    }`}
-                    style={{ width: `${g + 4}px`, height: `${g + 4}px` }}
-                  />
-                </button>
-              ))}
-            </div>
-
-            {/* Borrador */}
-            <button
-              onClick={() => setBorrador(!borrador)}
-              aria-pressed={borrador}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors flex items-center gap-1 border ${
-                borrador
-                  ? 'bg-blue-600 border-blue-600 text-white hover:bg-blue-500'
-                  : 'bg-slate-100 border-slate-200 hover:bg-slate-200 text-slate-700'
-              }`}
-              title="Modo borrador"
-            >
-              Borrador {borrador ? 'activo' : ''}
-            </button>
-
-            {/* Limpiar */}
-            <button
-              onClick={limpiar}
-              className="px-2.5 py-1 rounded-md border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold transition-colors"
-            >
-              Limpiar
-            </button>
+    <>
+      {abierto && (
+        <div
+          role="toolbar"
+          aria-label="Herramientas de la pizarra"
+          className={`absolute z-50 flex h-8 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white/95 p-0.5 shadow-sm dark:border-white/15 dark:bg-slate-800 ${clasesPosicion}`}
+        >
+          <div className={`flex items-center gap-0.5 ${borrador ? 'opacity-40' : ''}`}>
+            {colores.map((opcion) => (
+              <button
+                key={opcion.valor}
+                type="button"
+                onClick={() => setColor(opcion.valor)}
+                disabled={borrador}
+                aria-label={`Color ${opcion.nombre}`}
+                aria-pressed={color === opcion.valor && !borrador}
+                className={`h-5 w-5 rounded-full border-2 transition-transform disabled:cursor-not-allowed ${
+                  color === opcion.valor && !borrador
+                    ? 'border-blue-600 scale-110'
+                    : 'border-slate-300 hover:scale-105'
+                }`}
+                style={{ backgroundColor: opcion.valor }}
+                title={opcion.nombre}
+              />
+            ))}
           </div>
 
-          {/* Cerrar */}
+          <div className="flex items-center gap-0.5 border-l border-slate-200 pl-0.5 dark:border-white/10">
+            {[2, 4, 8].map((valor) => (
+              <button
+                key={valor}
+                type="button"
+                onClick={() => setGrosor(valor)}
+                aria-label={`Grosor ${valor}`}
+                aria-pressed={grosor === valor}
+                className={`flex h-5 w-5 items-center justify-center rounded ${
+                  grosor === valor
+                    ? 'bg-blue-100 dark:bg-blue-400/20'
+                    : 'hover:bg-slate-100 dark:hover:bg-white/10'
+                }`}
+                title={`Grosor ${valor}`}
+              >
+                <span
+                  className="rounded-full bg-slate-700 dark:bg-slate-200"
+                  style={{ width: `${Math.min(valor + 2, 9)}px`, height: `${Math.min(valor + 2, 9)}px` }}
+                />
+              </button>
+            ))}
+          </div>
+
           <button
-            onClick={onCerrar}
-            aria-label="Cerrar pizarrón"
-            className="w-7 h-7 rounded-md border border-slate-200 bg-slate-100 hover:bg-red-500 hover:border-red-500 hover:text-white text-slate-700 text-sm font-bold transition-colors flex items-center justify-center"
-            title="Cerrar (Esc)"
+            type="button"
+            onClick={() => setBorrador((activo) => !activo)}
+            aria-label={borrador ? 'Desactivar borrador' : 'Activar borrador'}
+            aria-pressed={borrador}
+            className={`flex h-6 w-6 items-center justify-center rounded-md border transition-colors ${
+              borrador
+                ? 'border-blue-600 bg-blue-600 text-white'
+                : 'border-slate-200 text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/10'
+            }`}
+            title={borrador ? 'Desactivar borrador' : 'Borrador'}
           >
-            ✕
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m3 17 6-6 7 7-6 6H3z" />
+              <path d="m14 6 4-4 6 6-4 4" />
+              <path d="m9 11 5 5M3 22h18" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={limpiar}
+            aria-label="Limpiar pizarra de esta diapositiva"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-slate-200 text-slate-700 hover:bg-red-50 hover:text-red-600 dark:border-white/10 dark:text-slate-200 dark:hover:bg-red-400/10 dark:hover:text-red-300"
+            title="Limpiar esta diapositiva"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6" />
+            </svg>
           </button>
         </div>
-
-        {/* Área de dibujo: dos canvas superpuestos */}
-        <div className="flex-1 relative bg-white overflow-hidden">
-          {/* Canvas de fondo: solo cuadrícula, nunca se borra */}
-          <canvas
-            ref={canvasFondoRef}
-            className="absolute inset-0 w-full h-full pointer-events-none"
-          />
-          {/* Canvas de dibujo: encima, donde se dibuja/borra */}
-          <canvas
-            ref={canvasDibujoRef}
-            className={`absolute inset-0 w-full h-full touch-none ${
-              borrador ? 'cursor-cell' : 'cursor-crosshair'
-            }`}
-            onMouseDown={empezarDibujo}
-            onMouseMove={dibujar}
-            onMouseUp={terminarDibujo}
-            onMouseLeave={terminarDibujo}
-            onTouchStart={empezarDibujo}
-            onTouchMove={dibujar}
-            onTouchEnd={terminarDibujo}
-          />
-        </div>
-
-      </div>
-    </div>
+      )}
+      {capaDibujo}
+    </>
   )
 }
 

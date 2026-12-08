@@ -52,6 +52,7 @@ function Cuestionario({ cuestionario, cursoId, tipo = 'final', onSalir }) {
   const [respuestas, setRespuestas] = useState(Array(total).fill(null))
   const [finalizado, setFinalizado] = useState(false)
   const [pizarronAbierto, setPizarronAbierto] = useState(false)
+  const [contenedorOverlay, setContenedorOverlay] = useState(null)
 
   const pregunta = preguntasMezcladas[indice]
   const respuestaActual = respuestas[indice]
@@ -183,14 +184,29 @@ function Cuestionario({ cuestionario, cursoId, tipo = 'final', onSalir }) {
           >
             ← Salir
           </button>
-          <div className="text-sm text-slate-700 dark:text-slate-200 font-medium">
-            <button
-              onClick={() => setPizarronAbierto(true)}
-              className="mr-3 px-3 py-1 rounded-md bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors"
-              title="Abrir pizarrón"
-            >
-              Pizarrón
-            </button>
+          <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200 font-medium">
+            <div className="relative">
+              <button
+                onClick={() => setPizarronAbierto((abierto) => !abierto)}
+                className={`px-3 py-1 rounded-md border text-xs font-medium transition-colors ${
+                  pizarronAbierto
+                    ? 'border-blue-600 bg-blue-600 text-white animacion-activacion-boton'
+                    : 'border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10'
+                }`}
+                aria-label={pizarronAbierto ? 'Desactivar pizarra' : 'Activar pizarra'}
+                aria-pressed={pizarronAbierto}
+                title={pizarronAbierto ? 'Desactivar pizarra' : 'Activar pizarra'}
+              >
+                Pizarrón
+              </button>
+              <Pizarron
+                abierto={pizarronAbierto}
+                onCerrar={() => setPizarronAbierto(false)}
+                slideId={`cuestionario-${cuestionario.titulo}-${indice}`}
+                contenedorOverlay={contenedorOverlay}
+                posicionHerramientas="izquierda"
+              />
+            </div>
             Pregunta {indice + 1} / {total}
           </div>
         </header>
@@ -203,72 +219,73 @@ function Cuestionario({ cuestionario, cursoId, tipo = 'final', onSalir }) {
           />
         </div>
 
-        {/* Contenido con scroll interno */}
-        <main className="flex-1 min-h-0 overflow-y-auto px-6 py-4 flex items-start justify-center">
-          <div className="w-full max-w-3xl">
-            <h2 className="text-lg md:text-xl font-bold mb-4 text-slate-900 dark:text-white tracking-tight">
-              {pregunta.pregunta}
-            </h2>
+        {/* Contenido con scroll interno y capa de dibujo */}
+        <div ref={setContenedorOverlay} className="relative flex-1 min-h-0">
+          <main className="absolute inset-0 overflow-y-auto px-6 py-4 flex items-start justify-center">
+            <div className="w-full max-w-3xl">
+              <h2 className="text-lg md:text-xl font-bold mb-4 text-slate-900 dark:text-white tracking-tight">
+                {pregunta.pregunta}
+              </h2>
 
-            {/* Grid 2x2 con opciones ya mezcladas */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {pregunta.opciones.map((opcion, index) => {
-                let clases = 'border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-400 dark:hover:border-white/30'
+              {/* Grid 2x2 con opciones ya mezcladas */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {pregunta.opciones.map((opcion, index) => {
+                  let clases = 'border-slate-300 dark:border-white/10 bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 hover:border-slate-400 dark:hover:border-white/30'
 
-                if (yaRespondio) {
-                  if (index === pregunta.correcta) {
-                    clases = 'border-green-500/60 bg-green-500/20 text-green-800 dark:text-green-100'
-                  } else if (index === respuestaActual) {
-                    clases = 'border-red-500/60 bg-red-500/20 text-red-800 dark:text-red-100'
-                  } else {
-                    clases = 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 opacity-50'
+                  if (yaRespondio) {
+                    if (index === pregunta.correcta) {
+                      clases = 'border-green-500/60 bg-green-500/20 text-green-800 dark:text-green-100'
+                    } else if (index === respuestaActual) {
+                      clases = 'border-red-500/60 bg-red-500/20 text-red-800 dark:text-red-100'
+                    } else {
+                      clases = 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/5 opacity-50'
+                    }
                   }
-                }
-
-                return (
-                  <button
-                    key={index}
-                    onClick={() => responder(index)}
-                    disabled={yaRespondio}
-                    className={`w-full text-left p-3 rounded-lg border transition-all duration-200 ${clases} ${
-                      !yaRespondio ? 'cursor-pointer' : 'cursor-default'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-sm font-semibold shrink-0">
-                        {String.fromCharCode(65 + index)}
-                      </span>
-                      <span className="text-sm leading-snug pt-1">{opcion}</span>
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Feedback */}
-            {yaRespondio && (
-              <div
-                className={`mt-4 p-4 rounded-lg border ${
-                  esCorrecta
-                    ? 'border-green-500/40 bg-green-500/10'
-                    : 'border-red-500/40 bg-red-500/10'
-                }`}
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-lg">{esCorrecta ? '✅' : '❌'}</span>
-                  <span className="font-semibold text-sm">
-                    {esCorrecta ? '¡Correcto!' : 'Incorrecto'}
-                  </span>
-                </div>
-                {pregunta.explicacion && (
-                  <p className="text-slate-700 dark:text-slate-200 text-sm leading-relaxed">
-                    {pregunta.explicacion}
-                  </p>
-                )}
+                  return (
+                    <button
+                      key={index}
+                      onClick={() => responder(index)}
+                      disabled={yaRespondio}
+                      className={`w-full text-left p-3 rounded-lg border transition-all duration-200 ${clases} ${
+                        !yaRespondio ? 'cursor-pointer' : 'cursor-default'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 flex items-center justify-center text-sm font-semibold shrink-0">
+                          {String.fromCharCode(65 + index)}
+                        </span>
+                        <span className="text-sm leading-snug pt-1">{opcion}</span>
+                      </div>
+                    </button>
+                  )
+                })}
               </div>
-            )}
-          </div>
-        </main>
+
+              {/* Feedback */}
+              {yaRespondio && (
+                <div
+                  className={`mt-4 p-4 rounded-lg border ${
+                    esCorrecta
+                      ? 'border-green-500/40 bg-green-500/10'
+                      : 'border-red-500/40 bg-red-500/10'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-lg">{esCorrecta ? '✅' : '❌'}</span>
+                    <span className="font-semibold text-sm">
+                      {esCorrecta ? '¡Correcto!' : 'Incorrecto'}
+                    </span>
+                  </div>
+                  {pregunta.explicacion && (
+                    <p className="text-slate-700 dark:text-slate-200 text-sm leading-relaxed">
+                      {pregunta.explicacion}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          </main>
+        </div>
 
         {/* Footer compacto */}
         <footer className="shrink-0 px-4 py-2 border-t border-slate-300 dark:border-white/10 flex items-center justify-between bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-sm">
@@ -304,12 +321,6 @@ function Cuestionario({ cuestionario, cursoId, tipo = 'final', onSalir }) {
         </footer>
       </div>
 
-      {/* Pizarrón overlay */}
-      <Pizarron
-        abierto={pizarronAbierto}
-        onCerrar={() => setPizarronAbierto(false)}
-        slideId={`cuestionario-${cuestionario.titulo}-${indice}`}
-      />
     </div>
   )
 }

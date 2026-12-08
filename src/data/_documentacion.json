@@ -38,7 +38,7 @@
         "titulo": "Título del slide (aparece como encabezado)",
         "html": "HTML con el contenido del slide. Usar text-lg en todo el cuerpo. Cajas con grid grid-cols-1 md:grid-cols-2 para comparaciones. Fórmulas siempre en box destacado (ver reglas_generales.formulas).",
         "simulador": "Opcional: objeto { tipo, titulo, descripcion } que añade un simulador interactivo desplegable debajo del contenido. Los tipos financieros pueden incluir valores; el tipo familia recibe ingresos [{ id, concepto, monto, tipo }] y gastos [{ id, concepto, monto }].",
-        "simuladorPlano": "Opcional: true para mostrar el simulador interactivo del plano cartesiano debajo del contenido."
+        "simuladorPlano": "Opcional: true para mostrar el simulador de coordenadas o 'parabola' para mostrar el simulador de funciones cuadráticas debajo del contenido."
       },
       "uso": "Para explicar conceptos, definiciones, comparaciones y listas."
     },
