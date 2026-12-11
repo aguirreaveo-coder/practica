@@ -1,10 +1,137 @@
 {
-  "titulo": "Sesión 1: En desarrollo",
+  "titulo": "Clase Express: Temas para casa · Matemáticas",
   "slides": [
     {
       "tipo": "contenido",
-      "titulo": "Sesión 1",
-      "html": "<p class='text-2xl text-slate-100'>Sesión 1</p><p class='text-lg text-slate-200 mt-4'>Contenido en desarrollo</p>"
+      "titulo": "Matemáticas de Bachillerato · Clase Express",
+      "html": "<p class='text-2xl text-slate-800 dark:text-white'>Matemáticas de Bachillerato</p><p class='text-lg text-slate-700 dark:text-slate-200 mt-4'>Clase Express · Temas asignados para casa</p><p class='text-lg mt-4'>Repaso breve con ejemplos y práctica. Resuelve primero sin mirar las respuestas.</p>"
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Clase 1 · Signos, múltiplos y recta numérica",
+      "html": "<p class='text-lg'>Al sumar números con el mismo signo, suma sus valores y conserva el signo. Con signos distintos, resta los valores absolutos y conserva el signo del número de mayor valor absoluto. En una multiplicación o división, signos iguales dan positivo y signos distintos dan negativo.</p><p class='text-lg mt-3'>El mínimo común múltiplo (m.c.m.) es el menor múltiplo positivo compartido. En la recta numérica, los números aumentan hacia la derecha; un número negativo está a la izquierda de cero.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ejemplo · Signos, m.c.m. y recta numérica",
+      "enunciado": "Calcula −8 + 13, (−4)(3) y el m.c.m. de 6 y 8. ¿Cuál de −2 y 1 está más a la derecha?",
+      "html": "<p class='text-lg'>−8 + 13 = 5; (−4)(3) = −12. Los múltiplos de 6 y 8 coinciden primero en 24, así que m.c.m. = 24. En la recta, 1 está a la derecha de −2.</p>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Repaso de la Clase 1",
+      "ejercicios": [
+        {"pregunta":"Calcula 7 + (−11).","respuesta":"−4."},
+        {"pregunta":"Calcula (−6)(−5).","respuesta":"30."},
+        {"pregunta":"Encuentra el m.c.m. de 4 y 10.","respuesta":"20."},
+        {"pregunta":"Ordena de izquierda a derecha: 3, −4, 0.","respuesta":"−4, 0, 3."}
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Clase 2 · Productos notables y factorización",
+      "html": "<p class='text-lg'>El cuadrado de una suma es (a + b)² = a² + 2ab + b²; el de una diferencia es (a − b)² = a² − 2ab + b². La diferencia de cuadrados se factoriza como a² − b² = (a − b)(a + b).</p><p class='text-lg mt-3'>Un trinomio cuadrado perfecto tiene la forma a² ± 2ab + b² y se factoriza como (a ± b)². Comprueba los productos desarrollando los factores.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ejemplo · Identidades y factorización",
+      "enunciado": "Desarrolla (x + 3)². Factoriza x² − 25 y reconoce x² + 6x + 9.",
+      "html": "<p class='text-lg'>(x + 3)² = x² + 6x + 9. Por diferencia de cuadrados, x² − 25 = (x − 5)(x + 5). El trinomio x² + 6x + 9 = (x + 3)².</p>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Productos notables",
+      "ejercicios": [
+        {"pregunta":"Desarrolla (x − 4)².","respuesta":"x² − 8x + 16."},
+        {"pregunta":"Factoriza 9y² − 16.","respuesta":"(3y − 4)(3y + 4)."},
+        {"pregunta":"Factoriza x² + 10x + 25.","respuesta":"(x + 5)²."}
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Clase 3 · Notación geométrica, rectas y triángulos",
+      "html": "<p class='text-lg'>Una recta se nombra con dos puntos (↔AB), un segmento con sus extremos ([AB]) y un rayo con origen y dirección (→AB). Las rectas paralelas no se cruzan; las perpendiculares se encuentran formando 90°; las secantes se cruzan.</p><p class='text-lg mt-3'>Los triángulos se clasifican por sus lados en equilátero, isósceles y escaleno; por sus ángulos, en acutángulo, rectángulo y obtusángulo. Triángulos semejantes tienen ángulos correspondientes iguales y lados correspondientes proporcionales.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ejemplo · Relaciones y semejanza",
+      "enunciado": "Dos rectas forman un ángulo de 90°. ¿Qué relación tienen? Dos triángulos semejantes tienen lados correspondientes 3 y 6; si otro lado del pequeño mide 4, ¿cuánto mide el correspondiente del grande?",
+      "html": "<p class='text-lg'>Las rectas son perpendiculares. La razón de semejanza es 6/3 = 2, de modo que el lado correspondiente mide 4 × 2 = 8.</p>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Geometría básica",
+      "ejercicios": [
+        {"pregunta":"¿Cómo se llaman dos rectas que nunca se encuentran y mantienen la misma dirección?","respuesta":"Paralelas."},
+        {"pregunta":"Un triángulo tiene lados 5, 5 y 8. ¿Cómo se clasifica por sus lados?","respuesta":"Isósceles."},
+        {"pregunta":"En dos triángulos semejantes, un lado de 4 corresponde a uno de 10. ¿Cuánto mide el lado que corresponde a 6?","respuesta":"15, porque el factor de escala es 10/4 y 6 × 10/4 = 15."}
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Clase 4 · Coordenadas polares y cónicas",
+      "html": "<p class='text-lg'>En coordenadas polares, un punto se representa como (r, θ): r es la distancia al origen y θ el ángulo medido desde el eje polar. Las cónicas son circunferencia, elipse, parábola e hipérbola.</p><p class='text-lg mt-3'>La circunferencia tiene todos sus puntos a igual distancia del centro. La elipse es ovalada y posee dos focos. Su excentricidad e = c/a describe su forma: para una elipse, 0 ≤ e &lt; 1; cuanto más cerca de 0, más circular.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ejemplo · Coordenadas polares y excentricidad",
+      "enunciado": "En el punto polar (5, 60°), identifica la distancia al origen y el ángulo. En una elipse con a = 5 y c = 3, calcula la excentricidad.",
+      "html": "<p class='text-lg'>En (r, θ) = (5, 60°), la distancia es r = 5 y la dirección es θ = 60°. La excentricidad es e = c/a = 3/5 = 0.6.</p>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Cónicas",
+      "ejercicios": [
+        {"pregunta":"En coordenadas polares, ¿qué representa r?","respuesta":"La distancia del punto al origen."},
+        {"pregunta":"¿Qué cónica se obtiene al cortar un cono con un plano paralelo a su base?","respuesta":"Una circunferencia."},
+        {"pregunta":"Calcula e si una elipse tiene c = 2 y a = 8.","respuesta":"e = c/a = 2/8 = 1/4."}
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Clase 5 · Leyes de los logaritmos y funciones",
+      "html": "<p class='text-lg'>Para a &gt; 0, a ≠ 1 y argumentos positivos: logₐ(MN) = logₐM + logₐN; logₐ(M/N) = logₐM − logₐN; logₐ(Mᵖ) = p·logₐM. La base debe ser la misma para aplicar estas reglas.</p><p class='text-lg mt-3'>Una función asigna a cada entrada x exactamente una salida y. Ejemplos de tipos: constante (y = 4), lineal (y = 2x), cuadrática (y = x²), exponencial (y = 2ˣ) y logarítmica (y = log₂x).</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ejemplo · Logaritmos y tipo de función",
+      "enunciado": "Expande log₃(9x²) usando las leyes de producto y potencia. Identifica el tipo de la función y = x².",
+      "html": "<p class='text-lg'>log₃(9x²) = log₃9 + log₃(x²) = 2 + 2log₃x (para x &gt; 0). La función y = x² es cuadrática.</p>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Logaritmos y funciones",
+      "ejercicios": [
+        {"pregunta":"Expande log₅(25x).","respuesta":"log₅25 + log₅x = 2 + log₅x."},
+        {"pregunta":"Simplifica log₂(16/4).","respuesta":"log₂4 = 2."},
+        {"pregunta":"¿Qué tipo de función es y = 3ˣ?","respuesta":"Exponencial."}
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Clase 6 · Estadística descriptiva y representaciones",
+      "html": "<p class='text-lg'>La estadística reúne métodos para recolectar, organizar, resumir e interpretar datos. Una variable cualitativa describe categorías; una cuantitativa expresa cantidades. Las cuantitativas pueden ser discretas (conteos) o continuas (mediciones).</p><p class='text-lg mt-3'>Un histograma agrupa datos numéricos en intervalos contiguos y muestra frecuencias con barras unidas. Un gráfico de barras compara categorías; uno circular muestra proporciones; uno de líneas ayuda a observar cambios en el tiempo.</p>"
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ejemplo · Variable y gráfico",
+      "enunciado": "El número de libros leídos es una variable cuantitativa discreta; la estatura es cuantitativa continua. Para comparar la cantidad de estudiantes por medio de transporte, conviene un gráfico de barras.",
+      "html": "<p class='text-lg'>Los libros son un conteo (discreta); la estatura puede tomar medidas continuas. Medio de transporte son categorías, así que un gráfico de barras permite compararlas.</p>"
+    },
+    {
+      "tipo": "practica",
+      "titulo": "Resuelve · Estadística",
+      "ejercicios": [
+        {"pregunta":"Clasifica el color de ojos: ¿variable cualitativa o cuantitativa?","respuesta":"Cualitativa."},
+        {"pregunta":"Clasifica la temperatura diaria: ¿discreta o continua?","respuesta":"Cuantitativa continua."},
+        {"pregunta":"¿Qué gráfico organiza alturas en intervalos numéricos con barras contiguas?","respuesta":"Histograma."},
+        {"pregunta":"¿Qué gráfico resulta útil para mostrar cómo cambia una cantidad mes a mes?","respuesta":"Gráfico de líneas."}
+      ]
+    },
+    {
+      "tipo": "contenido",
+      "titulo": "Cierre · Temas de tarea repasados",
+      "html": "<p class='text-lg'>La clase repasó los contenidos asignados al cierre de las Clases 1 a 6: operaciones con signos, m.c.m. y recta numérica; productos notables; geometría básica; coordenadas polares y cónicas; logaritmos y funciones; y estadística descriptiva y gráficos.</p><p class='text-lg mt-4'>Revisa los ejercicios, anota dudas y comprueba los resultados desarrollando las operaciones o sustituyendo en las fórmulas.</p>"
     }
   ]
 }

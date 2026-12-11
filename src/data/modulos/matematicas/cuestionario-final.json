@@ -1,10 +1,45 @@
 {
-  "titulo": "Sesión 1: En desarrollo",
-  "slides": [
-    {
-      "tipo": "contenido",
-      "titulo": "Sesión 1",
-      "html": "<p class='text-2xl text-slate-100'>Sesión 1</p><p class='text-lg text-slate-200 mt-4'>Contenido en desarrollo</p>"
-    }
+  "titulo": "Cuestionario Final 1: Matemáticas · Clases 1 a 6",
+  "preguntas": [
+    {"numero":1,"pregunta":"Calcula 5/12 + 1/6.","opciones":["1/2","7/12","2/3","3/4"],"correcta":1,"explicacion":"Con denominador común, 1/6 = 2/12. Entonces 5/12 + 2/12 = 7/12."},
+    {"numero":2,"pregunta":"Calcula 7/8 − 1/4.","opciones":["3/8","1/2","5/8","6/8"],"correcta":2,"explicacion":"Convierte 1/4 en 2/8. Luego 7/8 − 2/8 = 5/8."},
+    {"numero":3,"pregunta":"Calcula (2/3)(4/5) y simplifica.","opciones":["8/15","6/8","4/5","2/15"],"correcta":0,"explicacion":"Multiplica numeradores y denominadores: (2 × 4)/(3 × 5) = 8/15."},
+    {"numero":4,"pregunta":"Calcula 3/4 ÷ 1/8.","opciones":["3/32","3/4","4","6"],"correcta":3,"explicacion":"Dividir entre 1/8 equivale a multiplicar por 8: (3/4)(8/1) = 6."},
+    {"numero":5,"pregunta":"¿Cuánto es el 15% de 240?","opciones":["24","30","36","40"],"correcta":2,"explicacion":"15% = 0.15; 0.15 × 240 = 36."},
+    {"numero":6,"pregunta":"Una mochila cuesta $900 y tiene 20% de descuento. ¿Cuál es el precio final?","opciones":["$180","$700","$720","$880"],"correcta":2,"explicacion":"El descuento es 0.20 × 900 = $180. El precio final es 900 − 180 = $720."},
+    {"numero":7,"pregunta":"Un automóvil recorre 240 km en 3 horas a velocidad constante. ¿Cuánto recorrerá en 5 horas?","opciones":["300 km","360 km","400 km","480 km"],"correcta":2,"explicacion":"La velocidad es 240/3 = 80 km/h. En 5 horas recorre 80 × 5 = 400 km."},
+    {"numero":8,"pregunta":"Seis trabajadores terminan una obra en 8 días. ¿Cuánto tardarían 4 trabajadores al mismo ritmo?","opciones":["4 días","8 días","12 días","16 días"],"correcta":2,"explicacion":"Es proporcionalidad inversa: 6 × 8 = 4 × t. Por tanto, t = 48/4 = 12 días."},
+    {"numero":9,"pregunta":"La sucesión aritmética 5, 9, 13, 17, … continúa. ¿Cuál es el término de la posición 12?","opciones":["45","47","49","53"],"correcta":2,"explicacion":"La diferencia es 4. a₁₂ = 5 + (12 − 1)4 = 5 + 44 = 49."},
+    {"numero":10,"pregunta":"En la sucesión geométrica 3, 6, 12, 24, …, ¿cuál es el término de la posición 7?","opciones":["96","128","192","384"],"correcta":2,"explicacion":"La razón es 2. a₇ = 3 × 2⁶ = 192."},
+    {"numero":11,"pregunta":"¿Cuál es el grado del término 4x²y³?","opciones":["2","3","5","6"],"correcta":2,"explicacion":"En un término con varias variables, se suman los exponentes: 2 + 3 = 5."},
+    {"numero":12,"pregunta":"¿Qué expresión representa “cinco menos que el doble de x”?","opciones":["5 − 2x","2(x − 5)","2x − 5","5x − 2"],"correcta":2,"explicacion":"El doble de x es 2x; cinco menos que esa cantidad es 2x − 5."},
+    {"numero":13,"pregunta":"Factoriza 12x³ − 18x².","opciones":["6x²(2x − 3)","6x(2x² − 3)","3x²(4x − 3)","6x²(2x + 3)"],"correcta":0,"explicacion":"El factor común máximo es 6x². Al dividir cada término queda 2x − 3."},
+    {"numero":14,"pregunta":"Factoriza x² − 7x + 12.","opciones":["(x − 2)(x − 6)","(x − 3)(x − 4)","(x + 3)(x + 4)","(x − 1)(x − 12)"],"correcta":1,"explicacion":"Se buscan dos números que sumen −7 y cuyo producto sea 12: −3 y −4. Así, x² − 7x + 12 = (x − 3)(x − 4)."},
+    {"numero":15,"pregunta":"Resuelve 3x + 5 = 2x + 12.","opciones":["x = 5","x = 7","x = 12","x = 17"],"correcta":1,"explicacion":"Resta 2x y 5 en ambos lados: x = 12 − 5 = 7."},
+    {"numero":16,"pregunta":"¿Cuál es el ángulo suplementario de 118°?","opciones":["52°","62°","72°","118°"],"correcta":1,"explicacion":"Los ángulos suplementarios suman 180°: 180° − 118° = 62°."},
+    {"numero":17,"pregunta":"Convierte 210° a radianes.","opciones":["5π/6","7π/6","4π/3","3π/2"],"correcta":1,"explicacion":"210° × π/180 = 210π/180 = 7π/6 rad."},
+    {"numero":18,"pregunta":"Un triángulo rectángulo tiene catetos de 9 cm y 12 cm. ¿Cuánto mide la hipotenusa?","opciones":["13 cm","14 cm","15 cm","21 cm"],"correcta":2,"explicacion":"Por Pitágoras, c² = 9² + 12² = 81 + 144 = 225; c = 15 cm."},
+    {"numero":19,"pregunta":"¿Cuál es el área de un círculo de radio 3 cm?","opciones":["6π cm²","9π cm²","12π cm²","18π cm²"],"correcta":1,"explicacion":"A = πr² = π(3²) = 9π cm²."},
+    {"numero":20,"pregunta":"Calcula la distancia entre A(1, 2) y B(4, 6).","opciones":["4","5","6","7"],"correcta":1,"explicacion":"d = √[(4−1)² + (6−2)²] = √(9 + 16) = √25 = 5."},
+    {"numero":21,"pregunta":"¿Cuál es el punto medio entre P(−2, 4) y Q(6, 2)?","opciones":["(2, 3)","(4, 6)","(−4, 1)","(2, 2)"],"correcta":0,"explicacion":"Promedia las coordenadas: ((−2 + 6)/2, (4 + 2)/2) = (2, 3)."},
+    {"numero":22,"pregunta":"¿Cuál es la pendiente de la recta que pasa por (2, 1) y (6, 9)?","opciones":["1","2","3","4"],"correcta":1,"explicacion":"m = (9 − 1)/(6 − 2) = 8/4 = 2."},
+    {"numero":23,"pregunta":"¿Cuál es la pendiente de y = −3x + 8?","opciones":["−3","−1","3","8"],"correcta":0,"explicacion":"En la forma y = mx + b, la pendiente es el coeficiente m de x; aquí m = −3."},
+    {"numero":24,"pregunta":"Resuelve por reducción el sistema x + y = 9; x − y = 3.","opciones":["x = 3, y = 6","x = 6, y = 3","x = 9, y = 3","x = 4, y = 5"],"correcta":1,"explicacion":"Al sumar las ecuaciones, 2x = 12 y x = 6. Sustituyendo, y = 3."},
+    {"numero":25,"pregunta":"Encuentra el vértice de y = x² − 4x + 1.","opciones":["(2, −3)","(−2, −3)","(2, 1)","(4, 1)"],"correcta":0,"explicacion":"xᵥ = −b/(2a) = 4/2 = 2. Al sustituir, yᵥ = 4 − 8 + 1 = −3."},
+    {"numero":26,"pregunta":"Deriva f(x) = 5x³ − 4x + 2.","opciones":["15x² − 4","15x³ − 4","5x² − 4","15x² + 2"],"correcta":0,"explicacion":"Por la regla de la potencia, (5x³)' = 15x², (−4x)' = −4 y la derivada de 2 es 0."},
+    {"numero":27,"pregunta":"Calcula ∫ 6x² dx.","opciones":["12x + C","2x³ + C","6x³ + C","3x² + C"],"correcta":1,"explicacion":"Aumenta el exponente en uno y divide entre el nuevo exponente: 6x³/3 = 2x³; agrega C."},
+    {"numero":28,"pregunta":"¿Qué interés simple genera un capital de $2,000 al 5% anual durante 3 años?","opciones":["$100","$200","$300","$2,300"],"correcta":2,"explicacion":"I = C·r·t = 2,000 × 0.05 × 3 = $300."},
+    {"numero":29,"pregunta":"¿Cuál es el monto de $1,000 al 10% anual durante 2 años con interés compuesto?","opciones":["$1,100","$1,200","$1,210","$1,220"],"correcta":2,"explicacion":"M = C(1 + r)ᵗ = 1,000(1.10)² = $1,210."},
+    {"numero":30,"pregunta":"Calcula la media de 4, 6, 8, 10, 12.","opciones":["6","7","8","10"],"correcta":2,"explicacion":"La suma es 40 y hay 5 datos: 40/5 = 8."},
+    {"numero":31,"pregunta":"¿Cuál es la mediana de 2, 5, 7, 9, 13?","opciones":["5","7","8","9"],"correcta":1,"explicacion":"Los datos ya están ordenados y el valor central es 7."},
+    {"numero":32,"pregunta":"¿Cuál es la moda de 1, 3, 3, 5, 5, 5, 7?","opciones":["3","5","6","7"],"correcta":1,"explicacion":"El valor que aparece más veces es 5; se repite tres veces."},
+    {"numero":33,"pregunta":"Al lanzar un dado justo, ¿cuál es la probabilidad de obtener un número par?","opciones":["1/6","1/3","1/2","2/3"],"correcta":2,"explicacion":"Los resultados pares son 2, 4 y 6: 3 de 6. P = 3/6 = 1/2."},
+    {"numero":34,"pregunta":"Una caja tiene 5 bolas rojas, 2 azules y 3 verdes. ¿Cuál es la probabilidad de sacar una bola azul?","opciones":["1/5","1/4","2/5","1/2"],"correcta":0,"explicacion":"Hay 2 bolas azules entre 10 en total: 2/10 = 1/5."},
+    {"numero":35,"pregunta":"Si la probabilidad de que ocurra A es 0.35, ¿cuál es la probabilidad de que no ocurra A?","opciones":["0.35","0.55","0.65","1.35"],"correcta":2,"explicacion":"P(Aᶜ) = 1 − P(A) = 1 − 0.35 = 0.65."},
+    {"numero":36,"pregunta":"Dos eventos independientes tienen probabilidades 1/3 y 3/4. ¿Cuál es la probabilidad de que ocurran ambos?","opciones":["1/4","1/2","2/3","3/4"],"correcta":0,"explicacion":"Multiplica las probabilidades: (1/3)(3/4) = 1/4."},
+    {"numero":37,"pregunta":"Una urna tiene 3 bolas rojas y 2 azules. Se extrae una bola, se devuelve y se extrae otra. ¿Cuál es P(roja y luego azul)?","opciones":["2/25","3/10","6/25","1/2"],"correcta":2,"explicacion":"Con reemplazo, las extracciones son independientes: (3/5)(2/5) = 6/25."},
+    {"numero":38,"pregunta":"Un dado se lanza una vez. ¿Cuál es la probabilidad de obtener 1 o 6?","opciones":["1/6","1/3","1/2","2/3"],"correcta":1,"explicacion":"Son resultados mutuamente excluyentes: 1/6 + 1/6 = 2/6 = 1/3."},
+    {"numero":39,"pregunta":"Calcula el rango de 4, 11, 7, 15, 9.","opciones":["8","9","11","15"],"correcta":2,"explicacion":"Rango = valor máximo − valor mínimo = 15 − 4 = 11."},
+    {"numero":40,"pregunta":"Calcula la varianza poblacional de 2, 4, 6, 8.","opciones":["4","5","6","20"],"correcta":1,"explicacion":"La media es 5. Las desviaciones al cuadrado suman 9 + 1 + 1 + 9 = 20; σ² = 20/4 = 5."}
   ]
 }

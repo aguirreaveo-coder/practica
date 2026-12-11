@@ -1,245 +1,45 @@
 {
-  "titulo": "Cuestionario Final 2: Matemáticas · Clase 3",
+  "titulo": "Cuestionario Final 2: Matemáticas · Clases 1 a 6",
   "preguntas": [
-    {
-      "numero": 1,
-      "pregunta": "¿Cuál es el complemento de un ángulo de 82°?",
-      "opciones": [
-        "8°",
-        "18°",
-        "98°",
-        "108°"
-      ],
-      "correcta": 0,
-      "explicacion": "Los ángulos complementarios suman 90°. Entonces, 90° − 82° = 8°."
-    },
-    {
-      "numero": 2,
-      "pregunta": "Dos ángulos son suplementarios. Si uno mide 127°, ¿cuánto mide el otro?",
-      "opciones": [
-        "43°",
-        "53°",
-        "63°",
-        "73°"
-      ],
-      "correcta": 1,
-      "explicacion": "Los ángulos suplementarios suman 180°. Entonces, 180° − 127° = 53°."
-    },
-    {
-      "numero": 3,
-      "pregunta": "Un triángulo tiene ángulos de 48° y 67°. ¿Cuánto mide el tercer ángulo?",
-      "opciones": [
-        "55°",
-        "60°",
-        "65°",
-        "75°"
-      ],
-      "correcta": 2,
-      "explicacion": "Los ángulos interiores suman 180°: 180° − 48° − 67° = 65°."
-    },
-    {
-      "numero": 4,
-      "pregunta": "Un triángulo tiene ángulos de 59°, 65° y x. ¿Cuánto vale x?",
-      "opciones": [
-        "46°",
-        "54°",
-        "55°",
-        "56°"
-      ],
-      "correcta": 3,
-      "explicacion": "La suma de los ángulos interiores es 180°: x = 180° − 59° − 65° = 56°."
-    },
-    {
-      "numero": 5,
-      "pregunta": "¿A cuántos radianes equivalen 255°?",
-      "opciones": [
-        "17π/12 rad",
-        "5π/6 rad",
-        "3π/4 rad",
-        "12π/17 rad"
-      ],
-      "correcta": 0,
-      "explicacion": "Multiplica por π/180: 255° · π/180 = 255π/180 = 17π/12 rad."
-    },
-    {
-      "numero": 6,
-      "pregunta": "¿A cuántos grados equivale π/2 radianes?",
-      "opciones": [
-        "45°",
-        "90°",
-        "120°",
-        "180°"
-      ],
-      "correcta": 1,
-      "explicacion": "Multiplica por 180/π: (π/2) · (180/π) = 90°."
-    },
-    {
-      "numero": 7,
-      "pregunta": "¿Cuántos radianes mide el complemento de 65°?",
-      "opciones": [
-        "π/36 rad",
-        "π/12 rad",
-        "5π/36 rad",
-        "5π/18 rad"
-      ],
-      "correcta": 2,
-      "explicacion": "El complemento mide 90° − 65° = 25°. En radianes, 25° · π/180 = 5π/36."
-    },
-    {
-      "numero": 8,
-      "pregunta": "Convierte 150° a radianes.",
-      "opciones": [
-        "3π/4 rad",
-        "2π/3 rad",
-        "7π/6 rad",
-        "5π/6 rad"
-      ],
-      "correcta": 3,
-      "explicacion": "150° · π/180 = 150π/180 = 5π/6 rad."
-    },
-    {
-      "numero": 9,
-      "pregunta": "¿Cuántos grados equivalen a 3π/4 radianes?",
-      "opciones": [
-        "135°",
-        "120°",
-        "90°",
-        "150°"
-      ],
-      "correcta": 0,
-      "explicacion": "(3π/4) · (180/π) = 135°."
-    },
-    {
-      "numero": 10,
-      "pregunta": "La hipotenusa de un triángulo rectángulo mide 17 cm y uno de sus catetos mide 8 cm. ¿Cuánto mide el otro cateto?",
-      "opciones": [
-        "9 cm",
-        "15 cm",
-        "16 cm",
-        "25 cm"
-      ],
-      "correcta": 1,
-      "explicacion": "Por Pitágoras, x² + 8² = 17². Así, x² = 289 − 64 = 225 y x = 15 cm."
-    },
-    {
-      "numero": 11,
-      "pregunta": "Los catetos de un triángulo rectángulo miden 6 cm y 8 cm. ¿Cuánto mide la hipotenusa?",
-      "opciones": [
-        "8 cm",
-        "9 cm",
-        "10 cm",
-        "14 cm"
-      ],
-      "correcta": 2,
-      "explicacion": "Por Pitágoras, c² = 6² + 8² = 36 + 64 = 100; por tanto, c = 10 cm."
-    },
-    {
-      "numero": 12,
-      "pregunta": "Un triángulo rectángulo tiene catetos de 7 cm y 24 cm. ¿Cuánto mide su hipotenusa?",
-      "opciones": [
-        "17 cm",
-        "24 cm",
-        "31 cm",
-        "25 cm"
-      ],
-      "correcta": 3,
-      "explicacion": "Por Pitágoras, c² = 7² + 24² = 49 + 576 = 625; por tanto, c = 25 cm."
-    },
-    {
-      "numero": 13,
-      "pregunta": "Un rectángulo mide 18 cm de largo y 12 cm de ancho. ¿Cuál es su área?",
-      "opciones": [
-        "216 cm²",
-        "60 cm²",
-        "30 cm²",
-        "432 cm²"
-      ],
-      "correcta": 0,
-      "explicacion": "El área del rectángulo es largo por ancho: 18 × 12 = 216 cm²."
-    },
-    {
-      "numero": 14,
-      "pregunta": "¿Cuál es el área de un círculo de radio 5 cm?",
-      "opciones": [
-        "10π cm²",
-        "25π cm²",
-        "50π cm²",
-        "100π cm²"
-      ],
-      "correcta": 1,
-      "explicacion": "El área es A = πr² = π(5²) = 25π cm²."
-    },
-    {
-      "numero": 15,
-      "pregunta": "¿Cuál es la longitud de una circunferencia de radio 5 cm?",
-      "opciones": [
-        "5π cm",
-        "25π cm",
-        "10π cm",
-        "20π cm"
-      ],
-      "correcta": 2,
-      "explicacion": "La longitud de la circunferencia es 2πr = 2π(5) = 10π cm."
-    },
-    {
-      "numero": 16,
-      "pregunta": "Un cilindro tiene radio de 4 cm y altura de 10 cm. ¿Cuál es su volumen?",
-      "opciones": [
-        "40π cm³",
-        "80π cm³",
-        "100π cm³",
-        "160π cm³"
-      ],
-      "correcta": 3,
-      "explicacion": "El volumen es V = πr²h = π(4²)(10) = 160π cm³."
-    },
-    {
-      "numero": 17,
-      "pregunta": "Un cuadrado tiene lados de 8 cm. ¿Cuál es su área?",
-      "opciones": [
-        "64 cm²",
-        "32 cm²",
-        "16 cm²",
-        "128 cm²"
-      ],
-      "correcta": 0,
-      "explicacion": "El área de un cuadrado es lado al cuadrado: 8² = 64 cm²."
-    },
-    {
-      "numero": 18,
-      "pregunta": "Un rectángulo mide 9 cm de largo y 6 cm de ancho. ¿Cuál es su perímetro?",
-      "opciones": [
-        "15 cm",
-        "30 cm",
-        "54 cm",
-        "60 cm"
-      ],
-      "correcta": 1,
-      "explicacion": "El perímetro es 2(9) + 2(6) = 18 + 12 = 30 cm."
-    },
-    {
-      "numero": 19,
-      "pregunta": "Un prisma rectangular mide 4 cm de largo, 5 cm de ancho y 6 cm de alto. ¿Cuál es su volumen?",
-      "opciones": [
-        "15 cm³",
-        "60 cm³",
-        "120 cm³",
-        "240 cm³"
-      ],
-      "correcta": 2,
-      "explicacion": "El volumen del prisma rectangular es largo por ancho por alto: 4 × 5 × 6 = 120 cm³."
-    },
-    {
-      "numero": 20,
-      "pregunta": "Un triángulo tiene base de 12 cm y altura de 7 cm. ¿Cuál es su área?",
-      "opciones": [
-        "19 cm²",
-        "42 cm²",
-        "84 cm²",
-        "168 cm²"
-      ],
-      "correcta": 1,
-      "explicacion": "El área del triángulo es (base × altura)/2 = (12 × 7)/2 = 42 cm²."
-    }
+    {"numero":1,"pregunta":"Calcula 2/5 + 1/10.","opciones":["1/2","3/5","2/10","7/10"],"correcta":0,"explicacion":"2/5 = 4/10; 4/10 + 1/10 = 5/10 = 1/2."},
+    {"numero":2,"pregunta":"Calcula 11/12 − 1/3.","opciones":["5/12","7/12","8/12","10/12"],"correcta":1,"explicacion":"1/3 = 4/12; 11/12 − 4/12 = 7/12."},
+    {"numero":3,"pregunta":"Calcula (5/9)(3/10).","opciones":["1/6","1/3","2/5","5/6"],"correcta":0,"explicacion":"Multiplica y simplifica: (5 × 3)/(9 × 10) = 15/90 = 1/6."},
+    {"numero":4,"pregunta":"Calcula 4/7 ÷ 2/3.","opciones":["8/21","6/7","3/7","2/3"],"correcta":1,"explicacion":"Multiplica por el recíproco: (4/7)(3/2) = 12/14 = 6/7."},
+    {"numero":5,"pregunta":"¿Cuánto es el 35% de 200?","opciones":["35","60","70","80"],"correcta":2,"explicacion":"0.35 × 200 = 70."},
+    {"numero":6,"pregunta":"Un artículo cuesta $1,200 y recibe 15% de descuento. ¿Cuánto se paga?","opciones":["$180","$1,020","$1,050","$1,185"],"correcta":1,"explicacion":"El descuento es 0.15 × 1,200 = $180. El precio final es 1,200 − 180 = $1,020."},
+    {"numero":7,"pregunta":"Cuatro kilogramos de fruta cuestan $260. ¿Cuánto cuestan 7 kg al mismo precio por kilogramo?","opciones":["$390","$420","$455","$520"],"correcta":2,"explicacion":"El precio unitario es 260/4 = $65 por kg. Para 7 kg: 65 × 7 = $455."},
+    {"numero":8,"pregunta":"Ocho máquinas terminan un pedido en 15 horas. ¿Cuánto tardan 12 máquinas iguales al mismo ritmo?","opciones":["8 horas","10 horas","12 horas","22.5 horas"],"correcta":1,"explicacion":"Es proporcionalidad inversa: 8 × 15 = 12 × t; t = 120/12 = 10 horas."},
+    {"numero":9,"pregunta":"La sucesión aritmética 12, 17, 22, 27, … continúa. ¿Cuál es el término de la posición 15?","opciones":["77","82","87","92"],"correcta":1,"explicacion":"La diferencia común es 5. a₁₅ = 12 + (15 − 1)5 = 82."},
+    {"numero":10,"pregunta":"En la sucesión geométrica 5, 10, 20, 40, …, ¿cuál es el término de la posición 6?","opciones":["80","120","160","320"],"correcta":2,"explicacion":"La razón es 2. a₆ = 5 × 2⁵ = 160."},
+    {"numero":11,"pregunta":"¿Cuál es el grado del término 3a²b³c?","opciones":["3","5","6","7"],"correcta":2,"explicacion":"Se suman los exponentes de todas las variables: 2 + 3 + 1 = 6."},
+    {"numero":12,"pregunta":"¿Qué expresión representa la mitad de la suma de x y 8?","opciones":["x/2 + 8","(x + 8)/2","2(x + 8)","x + 4"],"correcta":1,"explicacion":"Primero se suma x + 8 y luego se divide todo entre 2: (x + 8)/2."},
+    {"numero":13,"pregunta":"Factoriza 15a³b² + 20a²b³.","opciones":["5a²b²(3a + 4b)","5ab(3a²b + 4ab²)","15a²b²(a + b)","5a²b²(3a − 4b)"],"correcta":0,"explicacion":"El factor común máximo es 5a²b². Al dividir queda 3a + 4b."},
+    {"numero":14,"pregunta":"Factoriza x² + 2x − 15.","opciones":["(x + 5)(x − 3)","(x − 5)(x + 3)","(x + 1)(x − 15)","(x + 15)(x − 1)"],"correcta":0,"explicacion":"5 y −3 suman 2 y su producto es −15; por eso la factorización es (x + 5)(x − 3)."},
+    {"numero":15,"pregunta":"Resuelve 4x − 7 = x + 8.","opciones":["x = 3","x = 5","x = 7","x = 15"],"correcta":1,"explicacion":"Resta x y suma 7 en ambos lados: 3x = 15; x = 5."},
+    {"numero":16,"pregunta":"¿Cuál es el complemento de un ángulo de 37°?","opciones":["43°","53°","63°","143°"],"correcta":1,"explicacion":"Los ángulos complementarios suman 90°: 90° − 37° = 53°."},
+    {"numero":17,"pregunta":"¿A cuántos grados equivalen 3π/4 radianes?","opciones":["120°","135°","150°","270°"],"correcta":1,"explicacion":"(3π/4)(180°/π) = 3 × 45° = 135°."},
+    {"numero":18,"pregunta":"La hipotenusa de un triángulo rectángulo mide 17 cm y un cateto mide 15 cm. ¿Cuánto mide el otro cateto?","opciones":["6 cm","8 cm","10 cm","12 cm"],"correcta":1,"explicacion":"Por Pitágoras, x² = 17² − 15² = 289 − 225 = 64; x = 8 cm."},
+    {"numero":19,"pregunta":"Un triángulo tiene base de 14 cm y altura de 8 cm. ¿Cuál es su área?","opciones":["44 cm²","56 cm²","112 cm²","224 cm²"],"correcta":1,"explicacion":"A = (base × altura)/2 = (14 × 8)/2 = 56 cm²."},
+    {"numero":20,"pregunta":"Calcula la distancia entre los puntos (0, 0) y (5, 12).","opciones":["7","12","13","17"],"correcta":2,"explicacion":"d = √[(5−0)² + (12−0)²] = √(25 + 144) = √169 = 13."},
+    {"numero":21,"pregunta":"¿Cuál es el punto medio entre A(−4, 2) y B(6, 8)?","opciones":["(1, 5)","(2, 4)","(5, 10)","(−1, 5)"],"correcta":0,"explicacion":"M = ((−4 + 6)/2, (2 + 8)/2) = (1, 5)."},
+    {"numero":22,"pregunta":"¿Cuál es la pendiente de la recta que pasa por (−1, 5) y (3, −3)?","opciones":["−3","−2","2","3"],"correcta":1,"explicacion":"m = (−3 − 5)/(3 − (−1)) = −8/4 = −2."},
+    {"numero":23,"pregunta":"Encuentra la pendiente de 4x + 2y − 6 = 0.","opciones":["−4","−2","2","4"],"correcta":1,"explicacion":"Despeja y: 2y = −4x + 6, así que y = −2x + 3. La pendiente es −2."},
+    {"numero":24,"pregunta":"Resuelve por reducción el sistema 2x + y = 11; x − y = 1.","opciones":["x = 3, y = 5","x = 4, y = 3","x = 5, y = 1","x = 6, y = −1"],"correcta":1,"explicacion":"Al sumar las ecuaciones, 3x = 12 y x = 4. Al sustituir, y = 3."},
+    {"numero":25,"pregunta":"¿Cuál es el vértice de y = −x² + 6x − 5?","opciones":["(3, 4)","(−3, 4)","(3, −5)","(6, −5)"],"correcta":0,"explicacion":"xᵥ = −b/(2a) = −6/(−2) = 3. Al sustituir, yᵥ = −9 + 18 − 5 = 4."},
+    {"numero":26,"pregunta":"Deriva f(x) = −3x⁴ + 2x² − 6.","opciones":["−12x³ + 4x","−12x⁴ + 4x","−3x³ + 2x","−12x³ + 2x"],"correcta":0,"explicacion":"La regla de la potencia da (−3x⁴)' = −12x³ y (2x²)' = 4x; la constante deriva a cero."},
+    {"numero":27,"pregunta":"Calcula ∫ (12x³ + 4x) dx.","opciones":["3x⁴ + 2x² + C","48x² + 4 + C","3x⁴ + 4x² + C","12x⁴ + 2x² + C"],"correcta":0,"explicacion":"Integra término a término: 12x³ da 3x⁴ y 4x da 2x²; añade C."},
+    {"numero":28,"pregunta":"¿Qué interés simple produce un capital de $1,500 al 4% anual durante 2 años?","opciones":["$60","$120","$1,620","$1,740"],"correcta":1,"explicacion":"I = C·r·t = 1,500 × 0.04 × 2 = $120."},
+    {"numero":29,"pregunta":"¿Cuál es el monto final de $500 al 20% anual durante 2 años con interés compuesto?","opciones":["$600","$700","$720","$750"],"correcta":2,"explicacion":"M = 500(1.20)² = 500 × 1.44 = $720."},
+    {"numero":30,"pregunta":"Calcula la media de 6, 8, 10, 12.","opciones":["8","9","10","11"],"correcta":1,"explicacion":"La suma es 36 y hay 4 datos: 36/4 = 9."},
+    {"numero":31,"pregunta":"Encuentra la mediana de 4, 6, 9, 11, 15.","opciones":["6","8","9","11"],"correcta":2,"explicacion":"Los datos ya están ordenados y el tercer valor, 9, queda en el centro."},
+    {"numero":32,"pregunta":"¿Cuál es la moda de 1, 4, 4, 6, 6, 6, 8?","opciones":["4","5","6","8"],"correcta":2,"explicacion":"El número 6 aparece tres veces, más que cualquier otro valor."},
+    {"numero":33,"pregunta":"Al lanzar un dado justo, ¿cuál es la probabilidad de obtener un número primo?","opciones":["1/6","1/3","1/2","2/3"],"correcta":2,"explicacion":"Los primos del dado son 2, 3 y 5: 3 resultados de 6. P = 3/6 = 1/2."},
+    {"numero":34,"pregunta":"Una bolsa contiene 6 bolas rojas, 4 azules y 5 verdes. ¿Cuál es la probabilidad de sacar una azul?","opciones":["1/5","4/15","2/5","1/3"],"correcta":1,"explicacion":"Hay 4 bolas azules de un total de 15: P(azul) = 4/15."},
+    {"numero":35,"pregunta":"Si P(A) = 0.3, ¿cuánto vale P(Aᶜ)?","opciones":["0.3","0.6","0.7","1.3"],"correcta":2,"explicacion":"P(Aᶜ) = 1 − P(A) = 1 − 0.3 = 0.7."},
+    {"numero":36,"pregunta":"Dos eventos independientes tienen probabilidades 0.4 y 0.5. ¿Cuál es la probabilidad de que ocurran ambos?","opciones":["0.09","0.2","0.45","0.9"],"correcta":1,"explicacion":"P(A ∩ B) = P(A)P(B) = 0.4 × 0.5 = 0.2."},
+    {"numero":37,"pregunta":"Una urna contiene 2 bolas rojas y 3 azules. Se extrae una bola, se devuelve y se extrae otra. ¿Cuál es la probabilidad de obtener dos rojas?","opciones":["4/25","2/5","6/25","1/5"],"correcta":0,"explicacion":"Las extracciones son independientes por el reemplazo: (2/5)(2/5) = 4/25."},
+    {"numero":38,"pregunta":"De 20 boletos, 3 son rojos y 5 azules; cada boleto tiene un solo color. ¿Cuál es la probabilidad de elegir uno rojo o azul?","opciones":["3/20","1/4","2/5","1/2"],"correcta":2,"explicacion":"Los eventos son mutuamente excluyentes: (3 + 5)/20 = 8/20 = 2/5."},
+    {"numero":39,"pregunta":"Calcula el rango de 5, 13, 8, 21, 17.","opciones":["10","13","16","21"],"correcta":2,"explicacion":"Rango = máximo − mínimo = 21 − 5 = 16."},
+    {"numero":40,"pregunta":"Calcula la varianza poblacional de 2, 3, 4, 5, 6.","opciones":["1","2","4","5"],"correcta":1,"explicacion":"La media es 4. Las desviaciones al cuadrado suman 4 + 1 + 0 + 1 + 4 = 10; σ² = 10/5 = 2."}
   ]
 }
